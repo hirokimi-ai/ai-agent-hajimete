@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのAIエージェント ― パソコンが苦手でも、写真・動画・サイト・自分専用AIまで</title>
+<meta name="description" content="パソコンが苦手な人のための Claude 入門ガイド。写真・画像、動画、カッコいいホームページ作り、仕事の自動化、自分専用AIエージェントまで、コピーして使える頼み方つきで順番に解説します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="はじめてのAIエージェント">
+<meta property="og:description" content="パソコンが苦手でも、話しかけるだけで写真・動画・サイト・自分専用AIまで。コピーして使える頼み方つきガイド。">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🤖%3C/text%3E%3C/svg%3E">
+<style>
+:root { --bg:#faf9f5; --card:#fff; --ink:#1f1e1d; --sub:#6b6a65; --accent:#c96442; --accent-soft:#f4e4dc; --line:#e8e6dc; --ok:#4a7c59; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1f1e1d; --card:#2a2927; --ink:#f0eee6; --sub:#a8a69c; --line:#3a3936; --accent-soft:#4a3229; --ok:#7fb08c; } }
+* { box-sizing:border-box; }
+html { scroll-padding-top:150px; }
+@media (max-width:600px) { html { scroll-padding-top:190px; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system, "Hiragino Sans", sans-serif; -webkit-text-size-adjust:100%; }
+a { color:var(--accent); }
+.top { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+.bar { max-width:920px; margin:0 auto; padding:10px 16px 6px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.brand { font-weight:700; font-size:17px; color:var(--ink); text-decoration:none; margin-right:auto; }
+#q { flex:1 1 220px; max-width:340px; font:inherit; font-size:15px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); }
+.progress { max-width:920px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:10px; font-size:12px; color:var(--sub); }
+.ptrack { flex:1; max-width:260px; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+.pfill { height:100%; background:var(--accent); width:0; transition:width .3s; }
+.ptext { white-space:nowrap; }
+.tabs { max-width:920px; margin:0 auto; padding:6px 12px 0; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:none; display:flex; align-items:center; gap:6px; padding:8px 12px 10px; font-size:14px; color:var(--sub); text-decoration:none; border-bottom:3px solid transparent; white-space:nowrap; }
+.tab:hover { color:var(--ink); }
+.tab[aria-current="page"] { color:var(--ink); font-weight:700; border-bottom-color:var(--accent); }
+.n { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 5px; border-radius:11px; background:var(--line); color:var(--ink); font-size:12px; font-weight:700; }
+.tab[aria-current="page"] .n, .ph .n { background:var(--accent); color:#fff; }
+.tc { font-size:11px; color:var(--sub); font-weight:400; }
+.tc.done { color:var(--ok); }
+main { max-width:920px; margin:0 auto; padding:24px 16px 64px; }
+.js .panel { display:none; }
+.js .panel.active { display:block; animation:fade .2s; }
+@keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; } }
+.ph { font-size:24px; margin:0 0 6px; display:flex; align-items:center; gap:10px; }
+.ph .n { min-width:30px; height:30px; border-radius:15px; font-size:15px; }
+.lead, .note { color:var(--sub); margin:0 0 16px; }
+.note { font-size:14px; }
+.hero { font-size:18px; margin:0 0 16px; }
+h2 { font-size:19px; border-left:4px solid var(--accent); padding-left:10px; margin:28px 0 8px; }
+h3 { font-size:16px; margin:20px 0 8px; }
+.block > h2:first-child { margin-top:8px; }
+.block + .block { margin-top:12px; }
+ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+li { position:relative; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 54px 10px 14px; transition:opacity .2s, border-color .2s; }
+li > a { font-weight:600; text-decoration:none; }
+li > a:hover { text-decoration:underline; }
+li > span:not(.tag) { display:block; color:var(--sub); font-size:14px; }
+.tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:4px; background:var(--line); color:var(--ink); margin-left:6px; vertical-align:2px; font-weight:400; }
+li.done { opacity:.6; border-color:var(--ok); }
+li.done > a { color:var(--ok); }
+.ck { position:absolute; top:50%; right:12px; transform:translateY(-50%); width:32px; height:32px; border-radius:16px; border:2px solid var(--line); background:var(--bg); color:transparent; font-size:16px; font-weight:700; cursor:pointer; display:grid; place-items:center; padding:0; }
+.ck:hover { border-color:var(--ok); color:var(--ok); }
+li.done .ck, .ck.demo { background:var(--ok); border-color:var(--ok); color:#fff; }
+.ck.demo { position:static; display:inline-grid; transform:none; width:22px; height:22px; font-size:12px; vertical-align:-5px; cursor:default; }
+.howto { display:grid; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:15px; }
+.howto b { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:10px; background:var(--accent-soft); color:var(--accent); font-size:12px; margin-right:6px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+.card { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s; }
+.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.card b { grid-row:span 3; display:grid; place-items:center; min-width:32px; height:32px; padding:0 6px; border-radius:16px; background:var(--accent); color:#fff; font-size:14px; }
+.card .t { font-weight:700; }
+.card .d { color:var(--sub); font-size:13px; line-height:1.5; }
+.card .cnt { font-size:12px; color:var(--sub); }
+.card .cnt.done { color:var(--ok); font-weight:700; }
+.pager { display:flex; justify-content:space-between; gap:10px; margin-top:32px; padding-top:16px; border-top:1px solid var(--line); }
+.pager a { flex:1; max-width:48%; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; color:var(--ink); }
+.pager a:hover { border-color:var(--accent); }
+.pager a small { display:block; color:var(--sub); font-size:12px; }
+.pager a.next { text-align:right; margin-left:auto; }
+.glossary { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px 16px; margin:12px 0 0; }
+.glossary div { padding:8px 0; border-bottom:1px solid var(--line); }
+.glossary div:last-child { border-bottom:none; }
+.glossary dt { font-weight:700; display:inline; }
+.glossary dd { display:inline; margin:0 0 0 8px; color:var(--sub); }
+body.searching .panel { display:block; }
+body.searching .panel[data-panel="home"], body.searching .pager, body.searching .lead { display:none; }
+body.searching .ph { font-size:18px; margin-top:24px; }
+.hide { display:none !important; }
+mark { background:var(--accent-soft); color:inherit; border-radius:2px; }
+#noresult { color:var(--sub); padding:24px 0; }
+footer { color:var(--sub); font-size:13px; margin-top:40px; }
+@media (max-width:600px) { .ph { font-size:20px; } li { padding-right:50px; } .pager a { font-size:14px; } }
+.prompt { position:relative; white-space:pre-wrap; background:var(--card); border:1px dashed var(--accent); border-radius:10px; padding:12px 92px 12px 14px; margin:0 0 10px; font-size:15px; line-height:1.6; }
+.copy { position:absolute; top:10px; right:10px; font:inherit; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; border:none; background:var(--accent); color:#fff; cursor:pointer; }
+.copy.ok { background:var(--ok); }
+.copy.demo { position:static; display:inline-block; padding:1px 8px; font-size:12px; cursor:default; }
+code { font-size:13px; background:var(--line); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; user-select:all; -webkit-user-select:all; }
+.warn { background:#fdf0d5; color:#5a4210; border:1px solid #e9c46a; border-radius:10px; padding:12px 14px; font-size:15px; margin:16px 0; }
+.warn a { color:#8a5a00; font-weight:600; }
+@media (prefers-color-scheme: dark) { .warn { background:#3d3218; color:#f3e2b3; border-color:#7a6224; } .warn a { color:#f3c766; } }
+.tip { background:var(--accent-soft); border-radius:10px; padding:10px 14px; font-size:15px; margin:16px 0 0; }
+ul.plain { display:block; list-style:disc; padding-left:22px; margin:0 0 12px; }
+ul.plain li { background:none; border:none; padding:3px 0; }
+ol.rules { padding-left:22px; margin:0 0 20px; display:grid; gap:10px; }
+ol.rules li { padding-right:14px; }
+li > span a { color:var(--accent); }
+.goals { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin:0 0 12px; }
+.goal { font:inherit; font-size:16px; font-weight:700; text-align:left; display:flex; align-items:center; gap:10px; padding:14px 16px; border-radius:12px; border:2px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; transition:border-color .15s, transform .15s; }
+.goal:hover { border-color:var(--accent); transform:translateY(-2px); }
+.goal[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+.gi { font-size:26px; }
+.route { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:14px 18px; margin:0 0 20px; }
+.route ol { margin:8px 0 0; padding-left:22px; display:grid; gap:6px; }
+.route li { background:none; border:none; padding:0; }
+.route a { font-weight:700; text-decoration:none; }
+.pr { background:#e9c46a !important; color:#3d2e00 !important; font-weight:700 !important; }
+#pr-note { max-width:920px; margin:0 auto; padding:4px 16px 0; font-size:12px; color:var(--sub); }
+.cta { background:var(--accent-soft); border-radius:12px; padding:16px; margin:20px 0 0; }
+.cta-btn { display:inline-block; margin-top:10px; background:var(--accent); color:#fff !important; font-weight:700; text-decoration:none; padding:8px 18px; border-radius:999px; }
+footer a { color:var(--sub); }
+:root { --accent:#a84d2c; }
+@media (prefers-color-scheme: dark) { :root { --accent:#e08a63; } .copy, .cta-btn, .tab[aria-current="page"] .n, .ph .n, .card b { color:#1f1e1d !important; } }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.unofficial { font-size:11px; color:var(--sub); font-weight:400; margin-left:6px; white-space:nowrap; }
+.pr-line { display:block; font-size:12px; color:var(--sub); margin-top:2px; }
+#pr-note { font-size:13px !important; }
+.signup { white-space:nowrap; font-weight:700; }
+</style>
+<script>
+/* ===== 収益化の設定（ここだけ書き換えればOK）=====
+   affiliates: アフィリエイトのリンクURL。入れたリンクだけ自動で切り替わり「PR」表示が付きます。空のままなら通常リンク。
+   consult: 相談・設定代行の申込みURL（Googleフォーム等）。入れると「もっと学ぶ」に案内が出ます。
+   product: 有料プロンプト集などの販売ページURL。
+   operator / contact: 運営者名と問い合わせ先URL（「このサイトについて」に表示）。 */
+window.SITE = {
+  affiliates: { canva: '', higgsfield: '', wix: '', freee: '' },
+  consult: '',
+  product: '',
+  operator: '',
+  contact: ''
+};
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home">はじめてのAIエージェント<span class="unofficial">個人運営の非公式ガイド</span></a>
+    <input id="q" type="search" placeholder="検索（例：動画、Canva、サイト）" aria-label="このガイドを検索">
+  </div>
+  <div class="progress"><div class="ptrack"><div class="pfill"></div></div><span class="ptext"></span></div>
+  <nav class="tabs" aria-label="ステップ"><a class="tab" href="#home" data-tab="home"><span class="n">0</span>はじめに<span class="tc" data-count="home"></span></a><a class="tab" href="#start" data-tab="start"><span class="n">1</span>準備<span class="tc" data-count="start"></span></a><a class="tab" href="#photo" data-tab="photo"><span class="n">2</span>写真・画像<span class="tc" data-count="photo"></span></a><a class="tab" href="#video" data-tab="video"><span class="n">3</span>動画<span class="tc" data-count="video"></span></a><a class="tab" href="#site" data-tab="site"><span class="n">4</span>サイト<span class="tc" data-count="site"></span></a><a class="tab" href="#work" data-tab="work"><span class="n">5</span>仕事をまかせる<span class="tc" data-count="work"></span></a><a class="tab" href="#agent" data-tab="agent"><span class="n">6</span>自分専用AI<span class="tc" data-count="agent"></span></a><a class="tab" href="#safe" data-tab="safe"><span class="n">7</span>安全に使う<span class="tc" data-count="safe"></span></a><a class="tab" href="#more" data-tab="more"><span class="n">8</span>もっと学ぶ<span class="tc" data-count="more"></span></a></nav>
+  <p id="pr-note" hidden>当サイトはアフィリエイト広告を利用しています（該当リンクに「PR」と表示）。</p>
+</header>
+<main>
+<div id="sr-status" class="sr" role="status" aria-live="polite"></div>
+<div id="noresult" role="status" hidden>見つかりませんでした。別の言葉で探してみてください。</div>
+<section class="panel" data-panel="home">
+<p class="hero" tabindex="-1">パソコンが苦手でも大丈夫。<b>話しかけるだけ</b>で、写真・動画・カッコいいホームページ、そして<b>あなた専用のAIアシスタント</b>まで作れるようになるガイドです。</p>
+
+<h2>何をしたいですか？</h2>
+<p class="note">選ぶと、あなたにおすすめの順番が表示されます。</p>
+<div class="goals">
+  <button type="button" class="goal" data-goal="photo"><span class="gi">📸</span>写真や画像を作りたい</button>
+  <button type="button" class="goal" data-goal="video"><span class="gi">🎬</span>動画を作りたい</button>
+  <button type="button" class="goal" data-goal="site"><span class="gi">🌐</span>カッコいいサイトを作りたい</button>
+  <button type="button" class="goal" data-goal="agent"><span class="gi">🤖</span>仕事をまかせたい・自分専用AIがほしい</button>
+</div>
+<div id="route" class="route" hidden></div>
+
+<div class="howto">
+  <div><b>1</b> 上のタブを左から順に進めばOK。1つのタブは数分で読めます。</div>
+  <div><b>2</b> 見終わった項目は右の <span class="ck demo">✓</span> を押して記録<span class="save">（この端末に保存されます）</span></div>
+  <div><b>3</b> 点線の枠の文は <span class="copy demo">コピー</span> を押して Claude に貼ります。<b>[　]</b> の部分は自分の内容に書きかえてください。</div>
+</div>
+
+<h2>このガイドで使うもの</h2>
+<ul class="plain">
+  <li><b>Claude（クロード）</b>：話しかけると考えて作業してくれる AI。このガイドの主役です。</li>
+  <li><b>コネクタ（MCP）</b>：Claude と他のサービス（メール・Canva・Higgsfield など）をつなぐ「延長コード」のようなもの。つなぐと Claude がそのサービスを代わりに操作できます。</li>
+  <li><b>エージェント</b>：指示を待つだけでなく、自分で手順を考えて最後まで作業してくれる AI のこと。</li>
+</ul>
+</section>
+
+<section class="panel" data-panel="start">
+<h1 class="ph"><span class="n">1</span>準備する</h1>
+<p class="lead">ここは全員共通。15分ほどで終わります。</p>
+<ul>
+  <li><a href="https://claude.com/pricing">Claude のプランを選ぶ</a><span class="tag">最初に</span><span>無料プランでも、会話・Claude Design（デザイン作り）・コネクタ（自分で追加するものは1つまで）は試せます。作業をまかせる機能（Cowork・プラグイン・予約実行）は有料プラン（Pro 以上）から。まずは無料で試して、足りなくなったら Pro に。</span></li>
+  <li><a href="https://claude.com/download">パソコン用アプリをダウンロード</a><span>Mac / Windows。基本はここで使います。</span></li>
+  <li><a href="https://apps.apple.com/app/claude-by-anthropic/id6473753684">スマホアプリ（iPhone）</a><span>Android は Play ストアで「Claude」を検索。外出先から作業の確認ができます。</span></li>
+  <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Cowork の始め方（公式ヘルプ）</a><span class="tag">英語</span><span>Cowork ＝ Claude が実際に作業してくれるモード。英語のページは Safari の翻訳（アドレスバーの「ぁあ」）で読めます。</span></li>
+</ul>
+<div class="warn"><b>最初にこれだけ設定（2分）：</b>プランや画面によっては、Claude は最初「<b>Auto</b>」モード（確認なしで操作することがある）になっています。メッセージ欄の権限設定を「<b>Manual</b>」に変えましょう。ただし Manual でも「Always allow（常に許可）」にした操作は確認なしで動きます。だから、サービスをつなぐたびに、その<b>コネクタの設定</b>で<b>送信・支払い・削除・変更・生成（お金がかかる操作）</b>を「<b>Always ask（毎回確認）</b>」か「<b>Blocked（使わせない）</b>」にしてください。指示文に「確認して」と書くだけでは、設定の代わりになりません。 <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">公式の説明</a></div>
+
+<h3>まずは動画で全体をつかむ</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=4NDb-X624gY">【初心者】Claude Codeの全体像がたった9分で丸分かり！</a><span class="tag">SHIFT AI ニュース</span><span class="tag">9分</span><span>まずは9分で「何ができるか」をざっくり。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=osNtatnChXk">【脱初心者】Claude Code入門｜非エンジニアが最初に覚えること</a><span class="tag">Yuta | AIと暮らす</span><span class="tag">18分・7.4万回</span><span>パソコン用アプリで始める。普通のチャットAIとの違いがわかる。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=NTFIFwmrjiw">【初心者OK🔰】「Claude Cowork」使い方基礎講座</a><span class="tag">mikimiki web スクール</span><span class="tag">23分・12.5万回</span><span>作業をまかせる「Cowork」の基本をやさしく。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=DkClEbyXyq4">【神回！】『Claude Code』完全入門マニュアル！</a><span class="tag">パソコン博士TAIKI</span><span class="tag">58分・240万回</span><span>時間があるときに通しで。パソコンが苦手な人にも伝わる語り口。</span></li>
+  <li><a href="https://academy.claude.com/courses/claude-101">Claude 101（公式の無料コース）</a><span class="tag">公式・英語</span><span>Anthropic 公式の入門コース。</span></li>
+</ul>
+<p class="tip"><b>コツ：</b>わからないことは、そのまま Claude に「パソコンが苦手です。一つずつ順番に教えて」と聞くのが一番早いです。</p>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="photo">
+<h1 class="ph"><span class="n">2</span>写真・画像を作る</h1>
+<p class="lead">Claude は文章や設計は得意ですが、<b>写真のような画像は自分では描きません</b>。そこで画像が得意なサービスを「コネクタ」でつなぎ、Claude に操作してもらいます。</p>
+
+<h3>つなぐサービス（どちらか1つからでOK）</h3>
+<ul>
+  <li data-key="canva"><a href="https://claude.com/connectors/canva">Canva（キャンバ）</a><span class="tag">チラシ・SNS・ロゴ</span><span>テンプレートが豊富で、チラシ・SNS投稿・ロゴ・名刺などが得意。公式コネクタなので「接続」を押してログインするだけ。<b>迷ったらこちら</b>。 <a class="signup" data-aff="canva" href="https://www.canva.com/">Canva に登録する</a></span></li>
+  <li data-key="higgsfield"><a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent">Higgsfield（ヒッグスフィールド）</a><span class="tag">リアルな画像・動画</span><span>写真のようなリアルな画像、手持ち写真の高画質化（最大4K）、背景の削除など。<b>有料プランが必要</b>で、作るたびに<b>クレジット（＝お金）</b>を使います。 <a class="signup" data-aff="higgsfield" href="https://higgsfield.ai/pricing">プランを見る</a></span></li>
+</ul>
+
+<p class="note"><b>Higgsfield のつなぎ方（5分・1回だけ）：</b>Claude で「カスタマイズ → コネクタ → カスタムコネクタを追加」。名前 <code>Higgsfield</code>、URL <code>https://mcp.higgsfield.ai/mcp</code> を入れて「接続」→ Higgsfield にログイン。新しいチャットで「Higgsfield のクレジット残高は？」と聞いて答えが返ればOK。つないだら、Higgsfield の<b>生成する操作を「Always ask」</b>に。<b>他人から送られたURLは使わないこと。</b>（Higgsfield は、Claude 経由で作ると Web 版の無料枠・無制限枠は使えず、毎回クレジットが減ります）</p>
+
+<h3>そのまま使える頼み方</h3>
+<div class="prompt">Canva を使って、[お店・活動の名前] の Instagram 投稿用画像を3案作って。内容は「[伝えたいこと]」。雰囲気は [例：明るくナチュラル]。文字は大きく読みやすく。</div>
+<div class="prompt">Canva を使って、[名前] のロゴを3案作って。[どんな仕事か] をしていて、[例：信頼感・やさしさ] が伝わるシンプルなものがいい。色は2色まで。</div>
+<div class="prompt">Higgsfield を使って、ホームページのトップに置く横長のイメージ画像を3案作って。テーマは [例：朝の海辺のカフェ]、左側に文字を置く余白を空けて。作る前に、使うクレジット数を教えて、私の OK を待って。</div>
+<div class="prompt">Higgsfield のアップロード画面を開いて。そこから写真を入れるので、その写真を高画質にして、明るさを整えて。写っている物そのもの（形・色・キズなど）は変えないで。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+<p class="note">チャットに添付しただけの画像は、Higgsfield には渡りません。必ず Higgsfield のアップロード画面から入れます。</p>
+
+<h3>守ること</h3>
+<ul class="plain">
+  <li>安全のため、他人の顔・有名人・アニメのキャラクター・ブランドのロゴは使わないのが基本（肖像権・著作権・商標）。人が写った写真は本人の許可を。さらに、写真には<b>撮った人の著作権</b>もあるので、人が撮った写真は使ってよいか確認を。</li>
+  <li>売り物の写真は「本物」を使う。AI で実物よりよく見せる（キズを消す・色を変える）と、トラブルや法律違反になりえます。</li>
+  <li>仕事で使うなら、そのサービスのプランが商用利用OKかを確認。商用OKでも、素材ごとに条件があることがあります。</li>
+  <li>ロゴを商標登録するつもりなら、Canva のテンプレートや素材をそのまま使うのは避けて、Canva のヘルプ「<a href="https://www.canva.com/help/trademarks-logo/">ロゴと商標</a>」を確認。</li>
+</ul>
+
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=cbuosFTh6YM">Claude AIとCanvaを連携してみた結果、凄まじいことになった！</a><span class="tag">Kate Hayes</span><span class="tag">16分・16万回</span><span>Claude × Canva で何ができるかがひと目でわかる。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=zF8KdUl7UvA">【最強連携】Claude×Canvaでデザイン自動化！今すぐ使える神活用例3選</a><span class="tag">ももの初心者向けAI教室</span><span class="tag">11分</span><span>初心者向けに短く。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=l2bmoWNC3I8">AI画像・AI動画ツール「Higgsfield AI」の使い方。基礎から応用まで完全解説</a><span class="tag">ハム先生のAI教室</span><span class="tag">25分・5.2万回</span><span>Higgsfield そのものの使い方を基礎から。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="video">
+<h1 class="ph"><span class="n">3</span>動画を作る</h1>
+<p class="lead">コツは<b>先に Claude と「台本」を作ってから、動画を作る</b>こと。台本づくりはタダ同然、動画づくりはクレジットを使うので、順番を守るとムダが出ません。</p>
+
+<h3>手順</h3>
+<div class="prompt">[お店・商品・活動] を紹介する15秒の縦型動画（Instagram リール / YouTube ショート用）を作りたい。まず台本を3案作って：最初の2秒で目を引く一言、見せる場面を3つ、最後のひとこと。動画はまだ作らないで。</div>
+<div class="prompt">さっきの案 [番号] で、Higgsfield を使って動画を作って。縦長、15秒以内。作る前に、使うクレジット数と出来上がりのイメージを教えて、私の OK を待って。</div>
+<div class="prompt">この動画に、落ち着いた声の日本語ナレーションをつけて。原稿は台本のとおり。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+<div class="prompt">同じ動画の英語版を作りたい。ナレーションと文字を英語にして。内容は変えないで。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+
+<h3>守ること</h3>
+<ul class="plain">
+  <li>実在の人物そっくりの動画を、本人の許可なく作らない。</li>
+  <li>YouTube は、本物に見える AI 動画や、実在の人・出来事を作り変えた動画について、投稿時に YouTube Studio の「改変または合成されたコンテンツ」の項目で開示するよう求めています（<a href="https://support.google.com/youtube/answer/14328491?hl=ja">YouTube ヘルプ</a>）。ほかのサービスもそれぞれのルールを確認。</li>
+  <li>BGM に市販の曲を勝手に使わない（著作権）。</li>
+  <li>クレジットは使いすぎに注意。最初は短く・低い画質で試すのが安全です。</li>
+</ul>
+
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=E0ONC1xHk5w">AI動画入門！はじめてのHiggsfieldの使い方</a><span class="tag">あずきちゃんねる</span><span class="tag">13分</span><span>はじめての人向け。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=akdIBxhmXpQ">【完全攻略】HiggsFieldの機能を徹底解説！初心者向け使い方ガイド</a><span class="tag">始め方_How To チャンネル</span><span class="tag">22分・2.5万回</span><span>機能をひととおり。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=3CjCfVbD1oA">Claude Codeを使った次世代AI活用法！【最強MCP Higgsfield】</a><span class="tag">パソコン博士TAIKI</span><span>Claude と Higgsfield をつないで使う様子。</span></li>
+  <li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp">What is Higgsfield MCP?（クレジットの仕組み）</a><span class="tag">公式・英語</span><span>Claude 経由だと毎回クレジットを使う理由と、利用者の責任について。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="site">
+<h1 class="ph"><span class="n">4</span>カッコいいサイトを作る</h1>
+<p class="lead">ホームページ作りでつまずくのは、技術より「<b>何を書くか</b>」。①言葉 → ②見た目 → ③画像 → ④公開、の順で Claude と進めます。コードは書きません。</p>
+
+<h3>① 言葉を作る（20分）</h3>
+<div class="prompt">ホームページを作りたいので、私にインタビューして。[どんな仕事・活動か] をしています。お客さんは誰か、選ばれる理由、サービスの流れ、料金、問い合わせ方法を、一つずつ質問して。そのあと「トップ / サービス / 料金 / 私について / よくある質問 / お問い合わせ」の文章を、短く読みやすく書いて。</div>
+
+<h3>② 見た目を作る（Claude Design）</h3>
+<p class="note">Claude には、会話で頼むだけでデザインを作る機能（Claude Design）があり、<b>無料プランでも使えます</b>。普段の会話で「デザインを作って」と頼むと、画面の横に完成イメージが出て、クリックして動きも試せます。（以前の別サイト版 claude.ai/design は2026年12月14日で終了予定）</p>
+<div class="prompt">さっきの文章で、ホームページのデザインを3案作って。それぞれ別の画面に。1つはシンプルで上品、1つは写真を大きく使う、1つは明るくポップに。スマホで見やすく、ありきたりな「AIっぽい」見た目は避けて。</div>
+<div class="prompt">2案目がいい。色を [好きな色] 中心にして、ボタンを押すと各ページに移動できるようにして。</div>
+<ul>
+  <li><a href="https://academy.claude.com/tutorials/using-claude-design-for-prototypes-and-ux">Claude Design の使い方（公式）</a><span class="tag">公式・英語</span><span>デザインの始め方、直し方、書き出し方。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=eBgY-ENvdfY">【完全解説】Claude Designの使い方5選｜これ1本で今日からプロ級の資料とサイトが作れる</a><span class="tag">あやか</span><span class="tag">28分・5.4万回</span><span>サイトも資料もこれ1本で。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=8sRWeRpgVE4">Claude Designテクニック完全解説。AIっぽくならない、自分らしい見た目に仕上げるコツ</a><span class="tag">Leo Tohyama</span><span class="tag">30分・2.7万回</span><span>「カッコいい」に仕上げるコツ。</span></li>
+</ul>
+
+<h3>③ 画像を入れる</h3>
+<p class="note">「2 写真・画像」タブの方法で、Canva や Higgsfield の画像を作って入れます。</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=UsxK5h3v-Xc">Claude × Higgsfield｜30万円級のWebサイトをAIで作る方法</a><span class="tag">あやか</span><span class="tag">23分</span><span>デザインと画像生成を組み合わせる実例。</span></li>
+</ul>
+
+<h3>④ 公開する</h3>
+<ul>
+  <li data-key="wix"><a href="https://claude.com/connectors/wix">Wix とつなぐ</a><span class="tag">いちばん簡単</span><span>Wix（ホームページ作成サービス）の公式コネクタ。つなぐと Claude が Wix のサイト作りを手伝ってくれます。 <a class="signup" data-aff="wix" href="https://www.wix.com/">Wix に登録する</a></span></li>
+  <li><a href="https://sogyotecho.jp/claude-hp-try/">【やってみた】Claudeでホームページ作成！外注せずサーバー代0円で公開</a><span class="tag">体験記事</span><span>Claude で作ったページを無料のサービスで公開した実例。</span></li>
+</ul>
+<div class="prompt">[Wix / ほかのサービス名] でホームページを作っていて、ここでつまずいています [画面のスクリーンショットを添付]。次にどこを押せばいいか、一つずつ教えて。私が終わるまで次に進まないで。</div>
+<div class="warn"><b>公開する前に：</b>物やサービスを売るなら「特定商取引法に基づく表記」、問い合わせフォームで名前やメールを集めるなら「プライバシーポリシー」が必要です。中古品の売買を仕事として行う（古物商の許可を持っている）なら、古物営業法の表示や届出も。Claude に「私のサイトに必要な表記の下書きを作って」と頼み、最後は専門家や公的機関の案内で確認しましょう。</div>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="work">
+<h1 class="ph"><span class="n">5</span>仕事をまかせる</h1>
+<p class="lead">メール・予定・ファイル・会計ソフトを Claude につなぐと、「読む・まとめる・下書きする」をまかせられます。<b>送る・払うは必ず自分で確認</b>してから。</p>
+<p class="note">つなぐ場所：Claude の「カスタマイズ → コネクタ」。一覧は <a href="https://claude.com/connectors">claude.com/connectors</a>。使うものだけつなげばOK。</p>
+<h3>おすすめのコネクタ</h3>
+<ul>
+  <li data-key="email"><a href="https://claude.com/connectors/gmail">Gmail</a> または <a href="https://claude.com/connectors/microsoft-365">Microsoft 365（Outlook）</a><span class="tag">メール</span><span>届いたメールのまとめ、返信の下書き。</span></li>
+  <li><a href="https://claude.com/connectors/google-calendar">Google カレンダー</a><span class="tag">予定</span><span>予定の確認、空き時間探し、締め切りの登録。</span></li>
+  <li><a href="https://claude.com/connectors/google-drive">Google ドライブ</a><span class="tag">ファイル</span><span>資料・表・写真を探したり、まとめたり。</span></li>
+  <li data-key="freee"><a href="https://claude.com/connectors/freee">freee</a> / <a href="https://developers.biz.moneyforward.com/mcp/">マネーフォワード クラウド会計</a><span class="tag">会計</span><span>どちらも公式に Claude とつながります。売上や未入金の確認など。記録を作る・変える操作は「毎回確認」に。 <a class="signup" data-aff="freee" href="https://www.freee.co.jp/">freee を見る</a></span></li>
+</ul>
+<h3>プラグイン（仕事のやり方セット）</h3>
+<ul>
+  <li><a href="https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin">Claude for Small Business プラグイン</a><span class="tag">公式・英語</span><span>個人事業・小さなお店向け。朝のまとめ、請求の催促、メール整理、見積もりなどの「やり方」が最初から入っています。</span></li>
+  <li><a href="https://claude.com/plugins">プラグイン一覧</a><span>ほかにも営業・お客さま対応・タスク管理などのプラグインがあります。</span></li>
+</ul>
+<h3>そのまま使える頼み方</h3>
+<div class="prompt">今日の朝のまとめを作って：返事が必要なメール、今日の予定、締め切りが近いもの。大事な順に、1画面で。</div>
+<div class="prompt">返事が必要なメールに、返信の下書きを作って。私らしい丁寧な文で。送信はしないで、下書きを見せて。</div>
+<div class="prompt">入金がまだの請求書を一覧にして、それぞれにやわらかい催促メールの下書きを作って。送らないで、先に見せて。</div>
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=pCM6m4OaJwM">【初心者】仕事が秒で終わるClaude Coworkの基礎と神活用術</a><span class="tag">さきのAIでええやん。</span><span class="tag">22分・8.3万回</span><span>Cowork で仕事をまかせる実例。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=4RkObjgOpYI">非エンジニアでも使える「Cowork」の実践的な使い方</a><span class="tag">にゃんたのAIチャンネル</span><span class="tag">32分・16.6万回</span><span>ChatGPT や Claude Code との違いもわかる。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="agent">
+<h1 class="ph"><span class="n">6</span>自分専用エージェントを作る</h1>
+<p class="lead">ここまでの道具を組み合わせて、Claude を「<b>あなたのことをわかっているアシスタント</b>」に育てます。プログラミングは不要。4つのステップを、会話で進めるだけです。</p>
+<h3>ステップ1：自分のことを教える（10分・1回だけ）</h3>
+<div class="prompt">あなたを私専用のアシスタントにしたい。私の仕事・よくやる作業・好きな文章の雰囲気・苦手なことを、一つずつ質問して。終わったら、今後ずっと覚えておくべきことを短くまとめて、覚えておいて。</div>
+<h3>ステップ2：仕事のやり方をセットする</h3>
+<div class="prompt">「small-business」プラグインを、私の仕事向けにカスタマイズして。私は [仕事の内容] をしています。わからないことは一つずつ質問して。使っていない道具は外して。</div>
+<p class="note">結果が表示されたら「Save plugin（保存）」を押します。</p>
+<h3>ステップ3：いつもの作業を「スキル」にする</h3>
+<div class="prompt">毎週こんな作業をしています：[手順を、新人さんに説明するように書く]。これを名前で呼び出せる「スキル」にして。送信・支払い・削除をする前には、必ず私に確認して。</div>
+<h3>ステップ4：自動で動かす（予約実行）</h3>
+<div class="prompt">毎週月曜の朝7時に、先週のまとめと今週やることを1ページにまとめて、Claude の中で見られるようにして。読むだけで、送信や変更はしないで。設定する前に内容を見せて。</div>
+<p class="note">設定後はサイドバーの「Scheduled（予約）」で、1回目がちゃんと動いたか確認を。</p>
+<ul>
+  <li><a href="https://support.claude.com/en/articles/13854387">予約実行（スケジュール）の公式ヘルプ</a><span class="tag">英語</span><span>パソコンを閉じていても動く仕組み。</span></li>
+  <li><a href="https://academy.claude.com/tutorials/use-claude-duet">Claude Duet（話しかけるとスマホに来るエージェント）</a><span class="tag">お試し版</span><span>毎朝の報告や、気づいたことを向こうから知らせてくれる別アプリ。国ごとに順番に公開中で、日本ではまだ使えない場合があります。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=zh4OQqQOJzw">今日からはじめる Claude デスクトップ完全解説。AIを「自分専用」に育てる方法</a><span class="tag">Leo Tohyama</span><span class="tag">32分・8.5万回</span><span>自分専用に育てる設定のコツ。</span></li>
+</ul>
+<h3>もっと本格的に作りたくなったら</h3>
+<ul>
+  <li><a href="https://hirokimi-ai.github.io/claude-code-learning/">Claude Code 学習リンク集</a><span class="tag">姉妹サイト</span><span>Claude Code・API・Agent SDK で、プログラムとしてエージェントを作る人向けのリンク集。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="safe">
+<h1 class="ph"><span class="n">7</span>安全に使う</h1>
+<p class="lead">7つの約束。最初の2分の設定と、毎回のひと確認で、ほとんどの失敗は防げます。</p>
+<ol class="rules">
+  <li><b>「毎回確認」にする。</b>権限設定は Manual、送信・支払い・削除・変更は Always ask。確認画面は読んでから OK を。</li>
+  <li><b>結果を1か所チェック。</b>宛先・金額・日付・名前など、大事なところは自分の記録と見比べる。「その数字はどこから？」と聞けば教えてくれます。</li>
+  <li><b>お金がかかる操作は先に見積もり。</b>画像・動画づくりは「先にクレジット数を教えて」を必ず付ける。</li>
+  <li><b>他人の権利を守る。</b>他人の顔・有名人・キャラクター・ブランドロゴ・市販の音楽は使わない。</li>
+  <li><b>本物を偽らない。</b>売り物の写真や実在の人の動画を、AI で実際と違う見た目にしない。</li>
+  <li><b>個人情報は最小限。</b>使うサービスだけつなぐ。マイナンバー・パスワード・カード番号はチャットに貼らない。</li>
+  <li><b>公式の URL だけ使う。</b>コネクタの URL は公式ページのものを自分で入力。送られてきたリンクは使わない。</li>
+</ol>
+<ul>
+  <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">権限モード（Auto / Manual）の説明</a><span class="tag">公式・英語</span><span>「毎回確認」の設定場所。</span></li>
+  <li><a href="https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations">大事な情報を入れても大丈夫？（公式）</a><span class="tag">公式・英語</span><span>会話のデータがどう扱われるか。</span></li>
+  <li><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">Claude in Chrome を安全に使う</a><span class="tag">公式・英語</span><span>Claude にウェブサイトを操作させる場合の注意。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="more">
+<h1 class="ph"><span class="n">8</span>もっと学ぶ</h1>
+<p class="lead">慣れてきたら、ここから広げていきましょう。</p>
+<h3>無料の公式コース（Claude Academy・英語）</h3>
+<ul>
+  <li><a href="https://academy.claude.com/courses/claude-101">Claude 101</a><span>基本の使い方。</span></li>
+  <li><a href="https://academy.claude.com/courses/introduction-to-claude-cowork">Introduction to Claude Cowork</a><span>作業をまかせる Cowork と予約実行。</span></li>
+  <li><a href="https://academy.claude.com/courses/ai-fluency-for-small-businesses">AI Fluency for small businesses</a><span>小さな事業での AI の使い方と、結果の確かめ方。</span></li>
+  <li><a href="https://academy.claude.com/tutorials/getting-started-with-claude-for-marketing">Getting started with Claude for marketing</a><span>集客・発信に使う方法。</span></li>
+</ul>
+<h3>日本語の動画（もう一歩）</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=07JbFCoZgn4">【20分で完全解説】今日からはじめる Claude Design</a><span class="tag">Leo Tohyama</span><span class="tag">21分・6.9万回</span><span>自分専用のデザインのルールを作る方法。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=LPmQHWOG_dw">パソコン作業を勝手にやってくれるAI「Cowork」が便利すぎた｜活用法 TOP10</a><span class="tag">本気AI</span><span class="tag">51分・20万回</span><span>活用アイデア集。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=X32pPFe5EIU">【Claude Code超入門】Claude Codeで実際にWebサイトを作成する様子</a><span class="tag">いまにゅのAIプログラミング塾</span><span class="tag">47分・21万回</span><span>次のステップ：Claude Code でサイトを作る。</span></li>
+</ul>
+<h3>姉妹サイト</h3>
+<ul>
+  <li><a href="https://hirokimi-ai.github.io/claude-code-learning/">Claude Code 学習リンク集</a><span>もっと本格的に学びたい人向け。</span></li>
+</ul>
+<div class="cta if-consult" hidden><b>自分でやるのが不安な方へ</b><br>設定のお手伝い・個別レッスンを受け付けています。<a class="cta-btn" data-link="consult" href="#">相談してみる</a></div>
+<div class="cta if-product" hidden><b>頼み方をもっと知りたい方へ</b><br>このガイドに載せきれなかった頼み方（プロンプト）を目的別にまとめました。<a class="cta-btn" data-link="product" href="#">プロンプト集を見る</a></div>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" id="about" data-panel="about" data-extra="1">
+<h1 class="ph">このサイトについて</h1>
+<h3>運営</h3>
+<p class="op-line">運営：<span class="op-name">個人</span><span class="op-contact"></span></p>
+<p>このサイトは個人が運営する非公式のガイドです。Anthropic 社（Claude の開発元）、Higgsfield、Canva、Wix ほか、掲載しているサービスの公式サイトではなく、各社とは関係ありません。各サービス名は各社の商標です。</p>
+<h3>広告について</h3>
+<p>当サイトでは、一部のリンクにアフィリエイトプログラム（紹介報酬）を利用する場合があります。その場合、リンクの横に「<b>PR</b>」と表示します。報酬の有無によって紹介する内容や評価を変えることはありません。</p>
+<h3>有料サービス・商品について</h3>
+<p>有料の相談・商品を提供する場合は、その申込みページに、特定商取引法に基づく表記（販売者、価格、支払方法、提供時期、キャンセル条件など）を掲載します。</p>
+<h3>免責事項</h3>
+<p>掲載内容は作成時点（2026年12月）の情報です。サービスの機能・料金・提供地域は変わることがあります。最新の情報は各公式サイトでご確認ください。当サイトの情報を利用して生じた損害について、運営者は責任を負いかねます。法律・税金などの判断は専門家にご相談ください。</p>
+<h3>プライバシーポリシー</h3>
+<p>当サイト自体は、閲覧者の個人情報を収集していません。お問い合わせやお申し込みで個人情報をお預かりする場合は、その入力ページで利用目的をお知らせします。「見た」チェックの記録は、お使いの端末のブラウザ内（localStorage）にのみ保存され、外部には送信されません。アクセス解析や広告配信を導入する場合は、このページで事前にお知らせします。</p>
+<p class="note">リンク先の外部サイト（YouTube など）では、それぞれのサイトのプライバシーポリシーが適用されます。</p>
+<nav class="pager"></nav>
+</section>
+
+<footer><a href="#about">このサイトについて（運営・広告・免責・プライバシー）</a><br>非公式ガイドです。掲載サービスの各社とは関係ありません。2026年12月作成。</footer>
+</main>
+<script>
+(function () {
+  var KEY = 'aih-done-v1';
+  var SITE = window.SITE || {};
+  var done = {};
+  var canSave = true;
+  try {
+    localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test');
+    done = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch (e) { canSave = false; }
+  function save() {
+    if (!canSave) return;
+    try { localStorage.setItem(KEY, JSON.stringify(done)); }
+    catch (e) { var hs = document.querySelector('.howto .save'); if (hs) hs.textContent = '（保存に失敗したため、閉じると消える場合があります）'; }
+  }
+  if (!canSave) {
+    var hs = document.querySelector('.howto .save');
+    if (hs) hs.textContent = '（このブラウザでは保存できないため、閉じると消えます）';
+  }
+
+  document.documentElement.classList.add('js');
+  function say(msg) { var s = document.getElementById('sr-status'); if (s) { s.textContent = ''; setTimeout(function () { s.textContent = msg; }, 30); } }
+
+  // Affiliate links: only switch (and label "PR") when an ID/URL is configured
+  var affs = SITE.affiliates || {}, anyPR = false;
+  document.querySelectorAll('a[data-aff]').forEach(function (a) {
+    var url = affs[a.dataset.aff];
+    if (!url) return;
+    a.href = url; a.rel = 'sponsored noopener'; anyPR = true;
+    var t = document.createElement('span'); t.className = 'pr-line';
+    t.innerHTML = '<span class="tag pr">PR</span> 広告：このリンクから申し込むと、運営者に報酬が入る場合があります。';
+    a.insertAdjacentElement('afterend', t);
+  });
+  if (anyPR) document.getElementById('pr-note').hidden = false;
+  // Optional calls to action and operator details
+  ['consult', 'product'].forEach(function (k) {
+    if (!SITE[k]) return;
+    document.querySelectorAll('.if-' + k).forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) { a.href = SITE[k]; a.target = '_blank'; a.rel = 'noopener'; });
+  });
+  if (SITE.operator) document.querySelectorAll('.op-name').forEach(function (el) { el.textContent = SITE.operator; });
+  if (SITE.contact) document.querySelectorAll('.op-contact').forEach(function (el) {
+    var a = document.createElement('a'); a.href = SITE.contact; a.textContent = 'お問い合わせ'; a.rel = 'noopener';
+    el.textContent = '（'; el.appendChild(a); el.appendChild(document.createTextNode('）'));
+  });
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var order = panels.map(function (p) { return p.dataset.panel; });
+  var seq = panels.filter(function (p) { return !p.dataset.extra; }).map(function (p) { return p.dataset.panel; });
+  var names = {};
+  tabs.forEach(function (t) { names[t.dataset.tab] = t.childNodes[1].textContent; });
+
+  // Checkboxes on every link item
+  var items = Array.prototype.slice.call(document.querySelectorAll('.panel ul:not(.plain) > li')).filter(function (li) {
+    return li.querySelector(':scope > a');
+  });
+  items.forEach(function (li) {
+    var a = li.querySelector(':scope > a');
+    var id = li.dataset.key || (a.getAttribute('href') + '|' + a.textContent.trim());
+    li.dataset.id = id;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ck';
+    b.textContent = '✓';
+    li.appendChild(b);
+    b.addEventListener('click', function () {
+      if (canSave) { try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {} }
+      if (done[id]) { delete done[id]; } else { done[id] = 1; }
+      save(); render();
+    });
+  });
+
+  function render() {
+    var total = 0, fin = 0, per = {}, seen = {};
+    items.forEach(function (li) {
+      var on = !!done[li.dataset.id];
+      li.classList.toggle('done', on);
+      li.querySelector('.ck').setAttribute('aria-label', on ? '見た印を外す' : '見た印をつける');
+      li.querySelector('.ck').setAttribute('aria-pressed', on ? 'true' : 'false');
+      var k = li.closest('.panel').dataset.panel;
+      per[k] = per[k] || [0, 0];
+      per[k][1]++;
+      if (on) per[k][0]++;
+      if (!seen[li.dataset.id]) { seen[li.dataset.id] = 1; total++; if (on) fin++; }
+    });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var c = per[el.dataset.count];
+      if (!c) { el.textContent = ''; return; }
+      el.textContent = el.classList.contains('tc') ? c[0] + '/' + c[1] : (c[0] === c[1] ? '✓ 完了' : c[0] + ' / ' + c[1] + ' 件');
+      el.classList.toggle('done', c[0] === c[1]);
+    });
+    var pct = total ? Math.round(fin / total * 100) : 0;
+    document.querySelector('.pfill').style.width = pct + '%';
+    document.querySelector('.ptext').textContent = '進み具合 ' + fin + ' / ' + total + '（' + pct + '%）';
+  }
+
+  // Copy buttons on prompt boxes
+  document.querySelectorAll('.prompt').forEach(function (box) {
+    var text = box.textContent.trim();
+    box.dataset.text = text.toLowerCase();
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'コピー';
+    b.setAttribute('aria-label', 'この文をコピー');
+    box.appendChild(b);
+    b.addEventListener('click', function () {
+      function ok() { say('コピーしました'); b.textContent = 'コピーしました ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'コピー'; b.classList.remove('ok'); }, 1800); }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        var good = false;
+        try { good = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (good) { ok(); return; }
+        var r = document.createRange(); r.selectNodeContents(box.firstChild);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        b.textContent = '選択しました。コピーしてください';
+        b.setAttribute('aria-label', '文を選択しました。メニューの「コピー」か Command+C / Ctrl+C でコピーできます');
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    });
+  });
+
+  // Prev / next buttons
+  panels.forEach(function (p) {
+    var nav = p.querySelector('.pager');
+    if (!nav) return;
+    var i = seq.indexOf(p.dataset.panel);
+    if (i < 0) { nav.insertAdjacentHTML('beforeend', '<a class="prev" href="#home"><small>← もどる</small>はじめに</a>'); return; }
+    var prev = seq[i - 1], next = seq[i + 1];
+    if (prev) nav.insertAdjacentHTML('beforeend', '<a class="prev" href="#' + prev + '"><small>← 前へ</small>' + names[prev] + '</a>');
+    if (next) nav.insertAdjacentHTML('beforeend', '<a class="next" href="#' + next + '"><small>次へ →</small>' + names[next] + '</a>');
+  });
+
+  var current = null;
+  function show(key, target) {
+    if (order.indexOf(key) < 0) key = 'home';
+    panels.forEach(function (p) { p.classList.toggle('active', p.dataset.panel === key); });
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === key;
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      if (on) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    if (target) { target.scrollIntoView(); }
+    else if (current !== null && current !== key) {
+      window.scrollTo(0, 0);
+      var head = document.querySelector('.panel.active h1, .panel.active .hero');
+      if (head) { if (!head.hasAttribute('tabindex')) head.setAttribute('tabindex', '-1'); try { head.focus({ preventScroll: true }); } catch (e) { head.focus(); } }
+    }
+    current = key;
+  }
+
+  function route() {
+    var h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) { h = ''; }
+    if (!h || h === 'route') return show('home');
+    if (order.indexOf(h) >= 0) return show(h);
+    // Other anchors open the tab that contains them
+    var el = document.getElementById(h);
+    var p = el && el.closest('.panel');
+    show(p ? p.dataset.panel : 'home', el);
+  }
+  window.addEventListener('hashchange', function () { clearSearch(); route(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var onTab = e.target.classList && e.target.classList.contains('tab');
+    if ((!onTab && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName)) || document.body.classList.contains('searching')) return;
+    var i = seq.indexOf(current), to = null;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight' && i < seq.length - 1) to = seq[i + 1];
+    if (e.key === 'ArrowLeft' && i > 0) to = seq[i - 1];
+    if (!to) return;
+    location.hash = to;
+    if (onTab) { var t = document.querySelector('.tab[data-tab="' + to + '"]'); if (t) t.focus(); }
+  });
+
+  // Search across all tabs
+  var q = document.getElementById('q');
+  var searchables = items.concat(Array.prototype.slice.call(document.querySelectorAll('.prompt, .panel ol.rules > li, .panel ul.plain > li, .panel .warn, .panel p.note, .panel p.tip')));
+  searchables.forEach(function (el) { if (!el.dataset.text) el.dataset.text = el.textContent.toLowerCase(); });
+  function clearSearch() {
+    if (!q.value) return;
+    q.value = '';
+    applySearch();
+  }
+  function applySearch() {
+    var term = q.value.trim().toLowerCase();
+    document.body.classList.toggle('searching', !!term);
+    searchables.forEach(function (el) { el.classList.toggle('hide', !!term && el.dataset.text.indexOf(term) < 0); });
+    var any = false;
+    searchables.forEach(function (el) { if (term && !el.classList.contains('hide') && !el.closest('[data-panel="home"]')) any = true; });
+    document.querySelectorAll('.panel ul, .panel ol.rules').forEach(function (list) {
+      var vis = !term || list.querySelector(':scope > li:not(.hide)');
+      list.classList.toggle('hide', !vis);
+    });
+    panels.forEach(function (p) {
+      if (p.dataset.panel === 'home') return;
+      p.classList.toggle('hide', !!term && !p.querySelector('[data-text]:not(.hide)'));
+    });
+    // hide headings and notes whose group has nothing left
+    document.querySelectorAll('.panel h3').forEach(function (h) {
+      var group = [], el = h.nextElementSibling;
+      while (el && !/^(H2|H3|NAV)$/.test(el.tagName)) { group.push(el); el = el.nextElementSibling; }
+      var vis = !term || group.some(function (g) { return !g.classList.contains('hide') && (g.dataset.text || g.querySelector('[data-text]:not(.hide)')); });
+      h.classList.toggle('hide', !vis);
+    });
+    document.getElementById('noresult').hidden = !term || any;
+    if (term) say(any ? '検索結果を表示しています' : '見つかりませんでした');
+    if (!term) route();
+  }
+  q.addEventListener('input', applySearch);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !q.value) return;
+    var same = a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash);
+    clearSearch();
+    if (same) { e.preventDefault(); route(); }
+  });
+
+  // Goal chooser on the start page
+  var ROUTES = {
+    photo: ['start', 'photo', 'safe'],
+    video: ['start', 'photo', 'video', 'safe'],
+    site: ['start', 'photo', 'site', 'safe'],
+    agent: ['start', 'work', 'agent', 'safe']
+  };
+  var GKEY = 'aih-goal';
+  function pickGoal(g, scroll) {
+    var steps = ROUTES[g]; if (!steps) return;
+    document.querySelectorAll('.goal').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.goal === g ? 'true' : 'false'); });
+    var box = document.getElementById('route');
+    box.innerHTML = '<b>あなたのおすすめルート</b><ol>' + steps.map(function (k) {
+      return '<li><a href="#' + k + '">' + names[k] + '</a></li>';
+    }).join('') + '</ol>';
+    box.hidden = false;
+    if (scroll) box.scrollIntoView({ block: 'nearest' });
+    if (canSave) { try { localStorage.setItem(GKEY, g); } catch (e) {} }
+  }
+  document.querySelectorAll('.goal').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { pickGoal(b.dataset.goal, true); });
+  });
+  if (canSave) { try { var g0 = localStorage.getItem(GKEY); if (g0) pickGoal(g0, false); } catch (e) {} }
+
+  render();
+  route();
+})();
+</script>
+</body>
+</html>
