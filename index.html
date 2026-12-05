@@ -377,6 +377,19 @@ window.SITE = {
   <li><a href="https://code.claude.com/docs/ja/memory">Claude がプロジェクトを記憶する方法（CLAUDE.md の公式説明）</a><span class="tag">公式・日本語</span><span>置き場所ごとの違い、/init、/memory、自動メモリの詳しい説明。</span></li>
 </ul>
 
+<h3 id="compact">Claude Code で会話が長くなったら：/compact と /clear</h3>
+<p class="note">Claude が一度に覚えておける量（コンテキスト）には上限があります。会話が長くなったら、次の2つのコマンドで整理します。</p>
+<ul class="plain">
+  <li><b><code>/compact</code>（要約して続ける）</b>：ここまでの会話を要約に置きかえて、覚えておける量を空けます。同じ作業を続けたいときに。<code>/compact テスト結果と変更点を残して</code> のように、<b>何を残すか</b>も指示できます。</li>
+  <li><b><code>/clear</code>（新しく始める）</b>：会話を全部消して、まっさらにします。別の作業に移るときはこちらのほうが、答えの質もよく、費用もほとんどかかりません。</li>
+  <li><b>自動でも要約されます</b>：上限に近づくと自動で <code>/compact</code> と同じことが起きるので、長い作業でも途中で止まりません（<code>/autocompact</code> でタイミングを調整できます）。</li>
+  <li><b>要約で残るもの・消えるもの</b>：CLAUDE.md、最近さわったファイル（最大5つ）、使ったスキルの説明は読み直されます。会話の細かいやり取りは要約に溶けるので、<b>大事な約束は会話で言うだけでなく CLAUDE.md や権限設定に</b>書いておきましょう。</li>
+  <li><b>要約の方針を決めておく</b>：CLAUDE.md に「# Compact instructions」という見出しを作り、「要約するときはテスト結果とコードの変更点を優先して残して」のように書いておくと、毎回その方針で要約されます。</li>
+</ul>
+<ul>
+  <li><a href="https://code.claude.com/docs/ja/context-window">コンテキストウィンドウと、要約で残るもの（公式）</a><span class="tag">公式・日本語</span><span>何が読み直され、何が要約されるかの詳しい説明。</span></li>
+</ul>
+
 <h3>ステップ2：仕事のやり方をセットする</h3>
 <div class="prompt">「small-business」プラグインを、私の仕事向けにカスタマイズして。私は [仕事の内容] をしています。わからないことは一つずつ質問して。使っていない道具は外して。</div>
 <p class="note">結果が表示されたら「Save plugin（保存）」を押します。</p>
