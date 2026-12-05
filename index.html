@@ -126,6 +126,9 @@ footer a { color:var(--sub); }
 </style>
 <script>
 /* ===== 収益化の設定（ここだけ書き換えればOK）=====
+   ★いまは「無料公開」モード：下の値がすべて空なので、広告・PR表示・有料案内は一切表示されず、
+     「このサイトについて」には「無料・広告なし」と表示されます。
+     どれか1つでも入れると、自動で収益化モード（PR表示・広告ポリシー・特商法の案内）に切り替わります。
    affiliates: アフィリエイトのリンクURL。入れたリンクだけ自動で切り替わり「PR」表示が付きます。空のままなら通常リンク。
    consult: 相談・設定代行の申込みURL（Googleフォーム等）。入れると「もっと学ぶ」に案内が出ます。
    product: 有料プロンプト集などの販売ページURL。
@@ -402,10 +405,18 @@ window.SITE = {
 <h3>運営</h3>
 <p class="op-line">運営：<span class="op-name">個人</span><span class="op-contact"></span></p>
 <p>このサイトは個人が運営する非公式のガイドです。Anthropic 社（Claude の開発元）、Higgsfield、Canva、Wix ほか、掲載しているサービスの公式サイトではなく、各社とは関係ありません。各サービス名は各社の商標です。</p>
+<div class="if-free">
+<h3>広告・有料サービスについて</h3>
+<p>当サイトは<b>無料</b>で公開しています。広告やアフィリエイト（紹介報酬）は使っておらず、有料の商品・サービスもありません。掲載しているサービスや動画は、運営者が役に立つと考えて選んだもので、各社・各投稿者から報酬は受け取っていません。</p>
+</div>
+<div class="if-monetized" hidden>
 <h3>広告について</h3>
-<p>当サイトでは、一部のリンクにアフィリエイトプログラム（紹介報酬）を利用する場合があります。その場合、リンクの横に「<b>PR</b>」と表示します。報酬の有無によって紹介する内容や評価を変えることはありません。</p>
+<p>当サイトでは、一部のリンクにアフィリエイトプログラム（紹介報酬）を利用しています。該当するリンクには「<b>PR</b>」と表示しています。報酬の有無によって紹介する内容や評価を変えることはありません。</p>
 <h3>有料サービス・商品について</h3>
 <p>有料の相談・商品を提供する場合は、その申込みページに、特定商取引法に基づく表記（販売者、価格、支払方法、提供時期、キャンセル条件など）を掲載します。</p>
+</div>
+<h3>紹介している動画・記事について</h3>
+<p>YouTube 動画や記事は、それぞれの投稿者・運営者の公式ページへのリンクとして紹介しています（当サイトに複製・転載はしていません）。掲載に問題がある場合は、運営者までご連絡ください。</p>
 <h3>免責事項</h3>
 <p>掲載内容は作成時点（2026年12月）の情報です。サービスの機能・料金・提供地域は変わることがあります。最新の情報は各公式サイトでご確認ください。当サイトの情報を利用して生じた損害について、運営者は責任を負いかねます。法律・税金などの判断は専門家にご相談ください。</p>
 <h3>プライバシーポリシー</h3>
@@ -414,7 +425,7 @@ window.SITE = {
 <nav class="pager"></nav>
 </section>
 
-<footer><a href="#about">このサイトについて（運営・広告・免責・プライバシー）</a><br>非公式ガイドです。掲載サービスの各社とは関係ありません。2026年12月作成。</footer>
+<footer><a href="#about">このサイトについて（運営・免責・プライバシー）</a><br><span class="if-free">無料で公開している</span>非公式ガイドです。掲載サービスの各社とは関係ありません。2026年12月作成。</footer>
 </main>
 <script>
 (function () {
@@ -456,6 +467,9 @@ window.SITE = {
     document.querySelectorAll('.if-' + k).forEach(function (el) { el.hidden = false; });
     document.querySelectorAll('[data-link="' + k + '"]').forEach(function (a) { a.href = SITE[k]; a.target = '_blank'; a.rel = 'noopener'; });
   });
+  var monetized = anyPR || !!SITE.consult || !!SITE.product;
+  document.querySelectorAll('.if-free').forEach(function (el) { el.hidden = monetized; });
+  document.querySelectorAll('.if-monetized').forEach(function (el) { el.hidden = !monetized; });
   if (SITE.operator) document.querySelectorAll('.op-name').forEach(function (el) { el.textContent = SITE.operator; });
   if (SITE.contact) document.querySelectorAll('.op-contact').forEach(function (el) {
     var a = document.createElement('a'); a.href = SITE.contact; a.textContent = 'お問い合わせ'; a.rel = 'noopener';
