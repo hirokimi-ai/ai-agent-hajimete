@@ -116,6 +116,7 @@ li > span a { color:var(--accent); }
 .cta { background:var(--accent-soft); border-radius:12px; padding:16px; margin:20px 0 0; }
 .cta-btn { display:inline-block; margin-top:10px; background:var(--accent); color:#fff !important; font-weight:700; text-decoration:none; padding:8px 18px; border-radius:999px; }
 footer a { color:var(--sub); }
+.pt { display:block; font-size:14px; color:var(--accent); margin-bottom:4px; }
 :root { --accent:#a84d2c; }
 @media (prefers-color-scheme: dark) { :root { --accent:#e08a63; } .copy, .cta-btn, .tab[aria-current="page"] .n, .ph .n, .card b { color:#1f1e1d !important; } }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -146,10 +147,10 @@ window.SITE = {
 <header class="top">
   <div class="bar">
     <a class="brand" href="#home">はじめてのAIエージェント<span class="unofficial">個人運営の非公式ガイド</span></a>
-    <input id="q" type="search" placeholder="検索（例：動画、Canva、サイト）" aria-label="このガイドを検索">
+    <input id="q" type="search" placeholder="検索（例：メール、献立、動画）" aria-label="このガイドを検索">
   </div>
   <div class="progress"><div class="ptrack"><div class="pfill"></div></div><span class="ptext"></span></div>
-  <nav class="tabs" aria-label="ステップ"><a class="tab" href="#home" data-tab="home"><span class="n">0</span>はじめに<span class="tc" data-count="home"></span></a><a class="tab" href="#start" data-tab="start"><span class="n">1</span>準備<span class="tc" data-count="start"></span></a><a class="tab" href="#photo" data-tab="photo"><span class="n">2</span>写真・画像<span class="tc" data-count="photo"></span></a><a class="tab" href="#video" data-tab="video"><span class="n">3</span>動画<span class="tc" data-count="video"></span></a><a class="tab" href="#site" data-tab="site"><span class="n">4</span>サイト<span class="tc" data-count="site"></span></a><a class="tab" href="#work" data-tab="work"><span class="n">5</span>仕事をまかせる<span class="tc" data-count="work"></span></a><a class="tab" href="#agent" data-tab="agent"><span class="n">6</span>自分専用AI<span class="tc" data-count="agent"></span></a><a class="tab" href="#safe" data-tab="safe"><span class="n">7</span>安全に使う<span class="tc" data-count="safe"></span></a><a class="tab" href="#more" data-tab="more"><span class="n">8</span>もっと学ぶ<span class="tc" data-count="more"></span></a></nav>
+  <nav class="tabs" aria-label="ステップ"><a class="tab" href="#home" data-tab="home"><span class="n">0</span>はじめに<span class="tc" data-count="home"></span></a><a class="tab" href="#start" data-tab="start"><span class="n">1</span>準備<span class="tc" data-count="start"></span></a><a class="tab" href="#photo" data-tab="photo"><span class="n">2</span>写真・画像<span class="tc" data-count="photo"></span></a><a class="tab" href="#video" data-tab="video"><span class="n">3</span>動画<span class="tc" data-count="video"></span></a><a class="tab" href="#site" data-tab="site"><span class="n">4</span>サイト<span class="tc" data-count="site"></span></a><a class="tab" href="#work" data-tab="work"><span class="n">5</span>仕事をまかせる<span class="tc" data-count="work"></span></a><a class="tab" href="#agent" data-tab="agent"><span class="n">6</span>自分専用AI<span class="tc" data-count="agent"></span></a><a class="tab" href="#prompts" data-tab="prompts"><span class="n">7</span>プロンプト集<span class="tc" data-count="prompts"></span></a><a class="tab" href="#safe" data-tab="safe"><span class="n">8</span>安全に使う<span class="tc" data-count="safe"></span></a><a class="tab" href="#more" data-tab="more"><span class="n">9</span>もっと学ぶ<span class="tc" data-count="more"></span></a></nav>
   <p id="pr-note" hidden>当サイトはアフィリエイト広告を利用しています（該当リンクに「PR」と表示）。</p>
 </header>
 <main>
@@ -355,8 +356,82 @@ window.SITE = {
 <nav class="pager"></nav>
 </section>
 
+<section class="panel" data-panel="prompts">
+<h1 class="ph"><span class="n">7</span>プロンプト集</h1>
+<p class="lead">「プロンプト」＝ AI への頼み方の文のこと。そのまま使える頼み方を目的別に集めました。<b>コピー</b>して Claude の入力欄に貼り、<b>[　]</b> の部分を自分の内容に書きかえてから送ります（例：<code>[人数]</code> → <code>4</code>）。</p>
+<p class="note">★マークのものは、<a href="https://prompts.chat/">prompts.chat</a> で公開されているプロンプトを、日本語に訳して Claude 向けにわかりやすく直したものです（元のプロンプト本文は <a href="https://github.com/f/prompts.chat/blob/main/LICENSE-CC0">CC0 1.0</a> で、自由に使ってよいとされています）。それ以外はこのサイトのオリジナルです。</p>
+
+<h3>まずはこれ：上手な頼み方の「型」</h3>
+<ul class="plain">
+  <li><b>目的</b>：何のために使うのか（例：お客さんに送る、自分用のメモ）</li>
+  <li><b>相手と雰囲気</b>：誰が読むのか、どんな調子で書くのか（ていねい、親しみやすく、など）</li>
+  <li><b>材料</b>：必要な情報を渡す（文章・数字・写真など）。ただし<b>お客さんの名前や連絡先は仮のものに置きかえ、社外秘やパスワードは貼らない</b></li>
+  <li><b>形</b>：どんな形で欲しいか（箇条書き、表、300字くらい、3案、など）</li>
+  <li><b>わからないことは質問させる</b>：「足りない情報があれば先に質問して」と一言そえる</li>
+</ul>
+<div class="prompt"><b class="pt">万能の型（迷ったらこれ）</b><span class="pbody">[やりたいこと] をしたい。
+目的：[何のために使うか]
+読む人：[誰が読むか]、雰囲気：[ていねい / 親しみやすく など]
+材料：[必要な情報をここに貼る（個人情報は仮のものに）]
+形：[箇条書き / 表 / 300字くらい / 3案 など]
+足りない情報があれば、作る前に一つずつ質問して。</span></div>
+<ul>
+  <li><a href="https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/claude-prompting-best-practices">プロンプティングのベストプラクティス（Anthropic 公式・日本語）</a><span class="tag">公式</span><span>「型」の元になっている考え方。上級者向けですが、はっきり・具体的に・例を見せる、というコツが詳しく書かれています。</span></li>
+</ul>
+
+<h3>文章・メール</h3>
+<p class="note">貼る文章に、他人の名前・連絡先・社外秘の情報が入っていないか、先に確認しましょう。必要なら「〇〇さん」「A社」などに置きかえて。</p>
+<div class="prompt"><b class="pt">★ 誤字・言い回しのチェック</b><span class="pbody">文章の校正をお願いします。誤字脱字、文法、句読点のまちがいを見つけて、直した文と、どこをなぜ直したかを一覧で見せて。意味は変えないで。
+[文章を貼る]</span></div>
+<div class="prompt"><b class="pt">★ 用件からメールを作る</b><span class="pbody">次の用件でメールを書いて。相手：[誰に]、目的：[お願い / お礼 / お詫び など]、雰囲気：[かしこまって / やわらかく]。件名もつけて。長すぎないように。
+用件：[伝えたいことを箇条書きで]</span></div>
+<div class="prompt"><b class="pt">★ 日本語を自然な英語に</b><span class="pbody">次の日本語を、自然で読みやすい英語にして。かんたんすぎる表現は、ていねいで伝わりやすい言い方に直して。英文のあとに、日本語でポイントを短く説明して。
+[日本語の文]</span></div>
+<div class="prompt"><b class="pt">★ 会議メモから議事録</b><span class="pbody">次の会議メモを、①1〜2段落の要約、②決まったこと、③やること（担当者と期限がわかれば書く）にまとめて。メモに書いていないことは付け足さないで。
+[メモを貼る]</span></div>
+
+<h3>調べもの・学び</h3>
+<div class="prompt"><b class="pt">★ むずかしい話をたとえ話で</b><span class="pbody">[知りたいこと] について、まったくの初心者にもわかるように教えて。最初に私がどのくらい知っているかを1〜2問だけ質問して。そのあと、身近なものにたとえて3つの例で説明して。</span></div>
+<div class="prompt"><b class="pt">★ 本の要点をつかむ</b><span class="pbody">[本のタイトル・著者] について、下に貼る目次やメモ（抜き書き）だけをもとに、①ひとことで言うと、②大事なポイント3つ、③自分の生活や仕事でどう活かせるか、の順でまとめて。貼った内容に書いていないことは想像で足さないで、「ここは本文で確認が必要」と書いて。
+[目次・メモ・抜き書きを貼る]</span></div>
+<div class="prompt"><b class="pt">★ 英会話の練習相手</b><span class="pbody">英会話の練習相手になって。あなたは英語で話しかけて、私の返事のまちがいを、やさしく1つずつ直して。1回の返事は短く（100語以内）。最後に必ず次の質問をして、会話を続けて。話題は [旅行 / 仕事 / 趣味] から始めて。</span></div>
+<div class="prompt"><b class="pt">★ 面接の練習</b><span class="pbody">[職種・会社の種類] の面接官になって、私の面接練習をして。質問は1つずつして、私の答えを待ってから次に進んで。全部で5問。最後に、よかった点と直すとよい点を教えて。</span></div>
+
+<h3>くらし</h3>
+<div class="prompt"><b class="pt">★ 旅行プラン</b><span class="pbody">[行き先] に [日付] から [日数] で行きます。同行者：[一人 / 家族 / 子ども連れ など]、好み：[食べ歩き / 景色 / のんびり など]、予算：[金額]。1日ごとのおすすめプランを作って。移動が多すぎないように。最後に「予約や出発の前に、施設や交通機関の公式サイトで確認すべきこと」を一覧にして。</span></div>
+<p class="note">AI の旅行情報は、営業時間・料金・休業日・電車の時刻がまちがっていることがあります。<b>全部の予定を</b>、出発前に公式サイトで確認しましょう。</p>
+<div class="prompt"><b class="pt">★ 平日5日分の献立</b><span class="pbody">忙しい [人数] 人家族の、平日5日分の夕ごはんの献立を考えて。条件：1回30分以内、[苦手な食材] は使わない、なるべく安く。最後に、まとめ買い用の買い物リストもつけて。</span></div>
+<p class="note"><b>食物アレルギーがある場合：</b>AI は市販の調味料や加工品に入っている原材料や、調理中の混入までは確認できません。実際に使う商品の原材料表示を、必ず自分で確認してください（<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html">消費者庁：食物アレルギー表示</a>）。</p>
+<div class="prompt"><b class="pt">★ 予算内で買い物の候補</b><span class="pbody">[買いたいもの] を探しています。予算は [金額] まで、使い道は [用途]、重視するのは [軽さ / 丈夫さ / デザイン など]。選ぶときのポイントと、チェックすべき項目を教えて。値段や在庫は変わるので、最後は自分で確かめます。</span></div>
+<div class="prompt"><b class="pt">★ 子どもに読むお話</b><span class="pbody">[年齢] 歳の子に読み聞かせる、5分くらいのお話を作って。主人公は [動物・キャラクター]、テーマは [友だち / がんばること / 片づけ など]。こわすぎないように、最後はやさしい終わり方で。</span></div>
+
+<h3>仕事・発信</h3>
+<div class="prompt"><b class="pt">★ 宣伝プランを考える</b><span class="pbody">[商品・サービス] を宣伝したい。お客さんになりそうな人、伝えたい一言（キャッチコピー）を3案、使うとよい場所（SNS・チラシ・口コミなど）、最初の1か月にやることを、お金をあまりかけない前提で考えて。</span></div>
+<div class="prompt"><b class="pt">★ 自分にできる商品のアイデア</b><span class="pbody">私の得意なことは [得意なこと・経験] です。これを活かして、初心者でも始めやすい商品やサービスのアイデアを10個出して。それぞれ、どんな困りごとを解決するかを一言で。</span></div>
+<div class="prompt"><b class="pt">★ 目標までの計画</b><span class="pbody">[目標] を [期限] までに達成したい。今の状況は [今の状況]、使える時間は [1日〇分 など]。無理のない週ごとの計画を作って。続かなくなったときの立て直し方も教えて。</span></div>
+<div class="prompt"><b class="pt">SNS 投稿を1週間分</b><span class="pbody">[お店・活動] の Instagram 投稿を1週間分（7本）考えて。それぞれ、写真のアイデア、本文（150字くらい）、ハッシュタグ5つ。宣伝っぽくなりすぎないように、役立つ情報やお店の裏話もまぜて。</span></div>
+
+<h3>写真・動画・サイト</h3>
+<div class="prompt"><b class="pt">★ 商品写真の広告イメージ（Higgsfield・クレジットを使う）</b><span class="pbody">[商品] の広告用の写真を作りたい。まず、プロのカメラマンが撮ったような高級感のある写真のイメージを、色・光・背景・構図に分けて言葉にして（ここではまだ画像は作らないで）。
+私が OK したら、Higgsfield のアップロード画面を開いて。実物の写真を入れるので、それをもとに2案作って。作る前に使うクレジット数を教えて、私の OK を待って。商品そのものの形や色は変えないで。</span></div>
+<p class="note">Higgsfield を使う頼み方は、先に「2 写真・画像」タブの手順でつなぎ、生成の操作を「Always ask（毎回確認）」にしておきます。できた画像は、広告に使う前に実物の写真と見比べましょう。</p>
+<div class="prompt"><b class="pt">★ 動画の企画と台本</b><span class="pbody">[テーマ] の動画を作りたい。見る人は [誰]、長さは [15秒 / 1分 など]、載せる場所は [Instagram / YouTube など]。まず企画を3案出して、私がどれにするか答えるまで待って。私が選んだ案の台本（場面ごとに、映すもの・セリフ・文字）を作って。動画はまだ作らないで。</span></div>
+<div class="prompt"><b class="pt">★ ホームページの相談相手</b><span class="pbody">ホームページの作り方を相談したい。私の目的は [集客 / 予約 / 紹介 など] です。必要なページ、見やすいデザインのポイント、スマホで見やすくするコツ、やりがちな失敗を教えて。最後に、私が次にやることを3つにしぼって。</span></div>
+
+<h3>もっと探すなら</h3>
+<ul>
+  <li><a href="https://prompts.chat/">prompts.chat</a><span class="tag">英語</span><span>世界中の人が投稿した数千のプロンプト集（プロンプト本文は CC0 1.0）。英語ですが、Claude に「日本語に訳して、私向けに直して」と頼めば使えます。</span></li>
+  <li><a href="https://academy.claude.com/use-cases">Claude Academy — Use cases</a><span class="tag">公式・英語</span><span>Anthropic 公式の活用例集。仕事の場面ごとの頼み方が載っています。</span></li>
+  <li><a href="https://ai-kenkyujo.com/software/generative-ai/claude-prompt/">Claudeのプロンプト例9選！業務ですぐ使える書き方のコツ</a><span class="tag">日本語</span><span>あいまいな頼み方と、よい頼み方の比較がわかりやすい記事。</span></li>
+  <li><a href="https://aismiley.co.jp/ai_news/claude-prompt/">Claudeの出力を劇的に高めるプロンプトの作成方法</a><span class="tag">日本語</span><span>ビジネス向けのテンプレート集つき。</span></li>
+  <li><a href="https://www.pref.chiba.lg.jp/dejisui/press/2023/documents/guideline20240201-pr.pdf">千葉県 生成AIプロンプト集（PDF）</a><span class="tag">自治体</span><span>2024年2月の第1.0版。県の専用環境（GPT‑3.5）向けに職員用に作られたものですが、事務作業の頼み方の参考になります。</span></li>
+</ul>
+<p class="tip"><b>いちばんのコツ：</b>うまくいかなかったら、Claude に「この頼み方をもっとよくして」と聞いてみましょう。頼み方そのものを一緒に直してくれます。</p>
+<nav class="pager"></nav>
+</section>
+
 <section class="panel" data-panel="safe">
-<h1 class="ph"><span class="n">7</span>安全に使う</h1>
+<h1 class="ph"><span class="n">8</span>安全に使う</h1>
 <p class="lead">7つの約束。最初の2分の設定と、毎回のひと確認で、ほとんどの失敗は防げます。</p>
 <ol class="rules">
   <li><b>「毎回確認」にする。</b>権限設定は Manual、送信・支払い・削除・変更は Always ask。確認画面は読んでから OK を。</li>
@@ -376,7 +451,7 @@ window.SITE = {
 </section>
 
 <section class="panel" data-panel="more">
-<h1 class="ph"><span class="n">8</span>もっと学ぶ</h1>
+<h1 class="ph"><span class="n">9</span>もっと学ぶ</h1>
 <p class="lead">慣れてきたら、ここから広げていきましょう。</p>
 <h3>無料の公式コース（Claude Academy・英語）</h3>
 <ul>
@@ -396,7 +471,7 @@ window.SITE = {
   <li><a href="https://hirokimi-ai.github.io/claude-code-learning/">Claude Code 学習リンク集</a><span>もっと本格的に学びたい人向け。</span></li>
 </ul>
 <div class="cta if-consult" hidden><b>自分でやるのが不安な方へ</b><br>設定のお手伝い・個別レッスンを受け付けています。<a class="cta-btn" data-link="consult" href="#">相談してみる</a></div>
-<div class="cta if-product" hidden><b>頼み方をもっと知りたい方へ</b><br>このガイドに載せきれなかった頼み方（プロンプト）を目的別にまとめました。<a class="cta-btn" data-link="product" href="#">プロンプト集を見る</a></div>
+<div class="cta if-product" hidden><b>頼み方をもっと知りたい方へ</b><br>「プロンプト集」タブに載せきれなかった頼み方を、目的別にまとめました。<a class="cta-btn" data-link="product" href="#">プロンプト集を見る</a></div>
 <nav class="pager"></nav>
 </section>
 
@@ -528,14 +603,16 @@ window.SITE = {
 
   // Copy buttons on prompt boxes
   document.querySelectorAll('.prompt').forEach(function (box) {
-    var text = box.textContent.trim();
-    box.dataset.text = text.toLowerCase();
+    var body = box.querySelector('.pbody') || box;
+    var text = body.textContent.trim();
+    box.dataset.text = box.textContent.trim().toLowerCase();
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'copy'; b.textContent = 'コピー';
     b.setAttribute('aria-label', 'この文をコピー');
     box.appendChild(b);
     b.addEventListener('click', function () {
-      function ok() { say('コピーしました'); b.textContent = 'コピーしました ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'コピー'; b.classList.remove('ok'); }, 1800); }
+      function reset() { b.textContent = 'コピー'; b.classList.remove('ok'); b.setAttribute('aria-label', 'この文をコピー'); }
+      function ok() { say('コピーしました'); b.setAttribute('aria-label', 'この文をコピー'); b.textContent = 'コピーしました ✓'; b.classList.add('ok'); setTimeout(reset, 1800); }
       function fallback() {
         var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
         ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
@@ -544,10 +621,12 @@ window.SITE = {
         try { good = document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
         if (good) { ok(); return; }
-        var r = document.createRange(); r.selectNodeContents(box.firstChild);
+        var r = document.createRange(); r.selectNodeContents(box.querySelector('.pbody') || box.firstChild);
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
         b.textContent = '選択しました。コピーしてください';
         b.setAttribute('aria-label', '文を選択しました。メニューの「コピー」か Command+C / Ctrl+C でコピーできます');
+        say('文を選択しました。メニューからコピーしてください');
+        setTimeout(reset, 6000);
       }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
     });
@@ -655,7 +734,7 @@ window.SITE = {
     photo: ['start', 'photo', 'safe'],
     video: ['start', 'photo', 'video', 'safe'],
     site: ['start', 'photo', 'site', 'safe'],
-    agent: ['start', 'work', 'agent', 'safe']
+    agent: ['start', 'work', 'agent', 'prompts', 'safe']
   };
   var GKEY = 'aih-goal';
   function pickGoal(g, scroll) {
