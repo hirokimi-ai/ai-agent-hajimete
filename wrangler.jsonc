@@ -1,0 +1,10 @@
+{
+	// Cloudflare Workers 用の設定（Cloudflare に GitHub をつないだときに使われます）
+	// GitHub Pages での公開には影響しません。
+	"name": "ai-agent-hajimete",
+	"compatibility_date": "2026-12-05",
+	"assets": {
+		// リポジトリ直下の index.html をそのまま公開
+		"directory": "."
+	}
+}

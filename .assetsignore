@@ -1,0 +1,4 @@
+# Cloudflare で公開しないファイル（.gitignore と同じ書き方）
+.git
+.assetsignore
+wrangler.jsonc
