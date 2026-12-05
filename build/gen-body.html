@@ -1,0 +1,396 @@
+<section class="panel" data-panel="home">
+<p class="hero" tabindex="-1">パソコンが苦手でも大丈夫。<b>話しかけるだけ</b>で、写真・動画・カッコいいホームページ、そして<b>あなた専用のAIアシスタント</b>まで作れるようになるガイドです。</p>
+
+<h2>何をしたいですか？</h2>
+<p class="note">選ぶと、あなたにおすすめの順番が表示されます。</p>
+<div class="goals">
+  <button type="button" class="goal" data-goal="photo"><span class="gi">📸</span>写真や画像を作りたい</button>
+  <button type="button" class="goal" data-goal="video"><span class="gi">🎬</span>動画を作りたい</button>
+  <button type="button" class="goal" data-goal="site"><span class="gi">🌐</span>カッコいいサイトを作りたい</button>
+  <button type="button" class="goal" data-goal="agent"><span class="gi">🤖</span>仕事をまかせたい・自分専用AIがほしい</button>
+</div>
+<div id="route" class="route" hidden></div>
+
+<div class="howto">
+  <div><b>1</b> 上のタブを左から順に進めばOK。1つのタブは数分で読めます。</div>
+  <div><b>2</b> 見終わった項目は右の <span class="ck demo">✓</span> を押して記録<span class="save">（この端末に保存されます）</span></div>
+  <div><b>3</b> 点線の枠の文は <span class="copy demo">コピー</span> を押して Claude に貼ります。<b>[　]</b> の部分は自分の内容に書きかえてください。</div>
+</div>
+
+<h2>このガイドで使うもの</h2>
+<ul class="plain">
+  <li><b>Claude（クロード）</b>：話しかけると考えて作業してくれる AI。このガイドの主役です。</li>
+  <li><b>コネクタ（MCP）</b>：Claude と他のサービス（メール・Canva・Higgsfield など）をつなぐ「延長コード」のようなもの。つなぐと Claude がそのサービスを代わりに操作できます。</li>
+  <li><b>エージェント</b>：指示を待つだけでなく、自分で手順を考えて最後まで作業してくれる AI のこと。</li>
+</ul>
+</section>
+
+<section class="panel" data-panel="start">
+<h1 class="ph"><span class="n">1</span>準備する</h1>
+<p class="lead">ここは全員共通。15分ほどで終わります。</p>
+<ul>
+  <li><a href="https://claude.com/pricing">Claude のプランを選ぶ</a><span class="tag">最初に</span><span>無料プランでも、会話・Claude Design（デザイン作り）・コネクタ（自分で追加するものは1つまで）は試せます。作業をまかせる機能（Cowork・プラグイン・予約実行）は有料プラン（Pro 以上）から。まずは無料で試して、足りなくなったら Pro に。</span></li>
+  <li><a href="https://claude.com/download">パソコン用アプリをダウンロード</a><span>Mac / Windows。基本はここで使います。</span></li>
+  <li><a href="https://apps.apple.com/app/claude-by-anthropic/id6473753684">スマホアプリ（iPhone）</a><span>Android は Play ストアで「Claude」を検索。外出先から作業の確認ができます。</span></li>
+  <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Cowork の始め方（公式ヘルプ）</a><span class="tag">英語</span><span>Cowork ＝ Claude が実際に作業してくれるモード。英語のページは Safari の翻訳（アドレスバーの「ぁあ」）で読めます。</span></li>
+</ul>
+<div class="warn"><b>最初にこれだけ設定（2分）：</b>プランや画面によっては、Claude は最初「<b>Auto</b>」モード（確認なしで操作することがある）になっています。メッセージ欄の権限設定を「<b>Manual</b>」に変えましょう。ただし Manual でも「Always allow（常に許可）」にした操作は確認なしで動きます。だから、サービスをつなぐたびに、その<b>コネクタの設定</b>で<b>送信・支払い・削除・変更・生成（お金がかかる操作）</b>を「<b>Always ask（毎回確認）</b>」か「<b>Blocked（使わせない）</b>」にしてください。指示文に「確認して」と書くだけでは、設定の代わりになりません。 <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">公式の説明</a></div>
+
+<h3>まずは動画で全体をつかむ</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=4NDb-X624gY">【初心者】Claude Codeの全体像がたった9分で丸分かり！</a><span class="tag">SHIFT AI ニュース</span><span class="tag">9分</span><span>まずは9分で「何ができるか」をざっくり。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=osNtatnChXk">【脱初心者】Claude Code入門｜非エンジニアが最初に覚えること</a><span class="tag">Yuta | AIと暮らす</span><span class="tag">18分・7.4万回</span><span>パソコン用アプリで始める。普通のチャットAIとの違いがわかる。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=NTFIFwmrjiw">【初心者OK🔰】「Claude Cowork」使い方基礎講座</a><span class="tag">mikimiki web スクール</span><span class="tag">23分・12.5万回</span><span>作業をまかせる「Cowork」の基本をやさしく。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=DkClEbyXyq4">【神回！】『Claude Code』完全入門マニュアル！</a><span class="tag">パソコン博士TAIKI</span><span class="tag">58分・240万回</span><span>時間があるときに通しで。パソコンが苦手な人にも伝わる語り口。</span></li>
+  <li><a href="https://academy.claude.com/courses/claude-101">Claude 101（公式の無料コース）</a><span class="tag">公式・英語</span><span>Anthropic 公式の入門コース。</span></li>
+</ul>
+<p class="tip"><b>コツ：</b>わからないことは、そのまま Claude に「パソコンが苦手です。一つずつ順番に教えて」と聞くのが一番早いです。</p>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="photo">
+<h1 class="ph"><span class="n">2</span>写真・画像を作る</h1>
+<p class="lead">Claude は文章や設計は得意ですが、<b>写真のような画像は自分では描きません</b>。そこで画像が得意なサービスを「コネクタ」でつなぎ、Claude に操作してもらいます。</p>
+
+<h3>つなぐサービス（どちらか1つからでOK）</h3>
+<ul>
+  <li data-key="canva"><a href="https://claude.com/connectors/canva">Canva（キャンバ）</a><span class="tag">チラシ・SNS・ロゴ</span><span>テンプレートが豊富で、チラシ・SNS投稿・ロゴ・名刺などが得意。公式コネクタなので「接続」を押してログインするだけ。<b>迷ったらこちら</b>。 <a class="signup" data-aff="canva" href="https://www.canva.com/">Canva に登録する</a></span></li>
+  <li data-key="higgsfield"><a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent">Higgsfield（ヒッグスフィールド）</a><span class="tag">リアルな画像・動画</span><span>写真のようなリアルな画像、手持ち写真の高画質化（最大4K）、背景の削除など。<b>有料プランが必要</b>で、作るたびに<b>クレジット（＝お金）</b>を使います。 <a class="signup" data-aff="higgsfield" href="https://higgsfield.ai/pricing">プランを見る</a></span></li>
+</ul>
+
+<p class="note"><b>Higgsfield のつなぎ方（5分・1回だけ）：</b>Claude で「カスタマイズ → コネクタ → カスタムコネクタを追加」。名前 <code>Higgsfield</code>、URL <code>https://mcp.higgsfield.ai/mcp</code> を入れて「接続」→ Higgsfield にログイン。新しいチャットで「Higgsfield のクレジット残高は？」と聞いて答えが返ればOK。つないだら、Higgsfield の<b>生成する操作を「Always ask」</b>に。<b>他人から送られたURLは使わないこと。</b>（Higgsfield は、Claude 経由で作ると Web 版の無料枠・無制限枠は使えず、毎回クレジットが減ります）</p>
+
+<h3>そのまま使える頼み方</h3>
+<div class="prompt">Canva を使って、[お店・活動の名前] の Instagram 投稿用画像を3案作って。内容は「[伝えたいこと]」。雰囲気は [例：明るくナチュラル]。文字は大きく読みやすく。</div>
+<div class="prompt">Canva を使って、[名前] のロゴを3案作って。[どんな仕事か] をしていて、[例：信頼感・やさしさ] が伝わるシンプルなものがいい。色は2色まで。</div>
+<div class="prompt">Higgsfield を使って、ホームページのトップに置く横長のイメージ画像を3案作って。テーマは [例：朝の海辺のカフェ]、左側に文字を置く余白を空けて。作る前に、使うクレジット数を教えて、私の OK を待って。</div>
+<div class="prompt">Higgsfield のアップロード画面を開いて。そこから写真を入れるので、その写真を高画質にして、明るさを整えて。写っている物そのもの（形・色・キズなど）は変えないで。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+<p class="note">チャットに添付しただけの画像は、Higgsfield には渡りません。必ず Higgsfield のアップロード画面から入れます。</p>
+
+<h3>守ること</h3>
+<ul class="plain">
+  <li>安全のため、他人の顔・有名人・アニメのキャラクター・ブランドのロゴは使わないのが基本（肖像権・著作権・商標）。人が写った写真は本人の許可を。さらに、写真には<b>撮った人の著作権</b>もあるので、人が撮った写真は使ってよいか確認を。</li>
+  <li>売り物の写真は「本物」を使う。AI で実物よりよく見せる（キズを消す・色を変える）と、トラブルや法律違反になりえます。</li>
+  <li>仕事で使うなら、そのサービスのプランが商用利用OKかを確認。商用OKでも、素材ごとに条件があることがあります。</li>
+  <li>ロゴを商標登録するつもりなら、Canva のテンプレートや素材をそのまま使うのは避けて、Canva のヘルプ「<a href="https://www.canva.com/help/trademarks-logo/">ロゴと商標</a>」を確認。</li>
+</ul>
+
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=cbuosFTh6YM">Claude AIとCanvaを連携してみた結果、凄まじいことになった！</a><span class="tag">Kate Hayes</span><span class="tag">16分・16万回</span><span>Claude × Canva で何ができるかがひと目でわかる。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=zF8KdUl7UvA">【最強連携】Claude×Canvaでデザイン自動化！今すぐ使える神活用例3選</a><span class="tag">ももの初心者向けAI教室</span><span class="tag">11分</span><span>初心者向けに短く。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=l2bmoWNC3I8">AI画像・AI動画ツール「Higgsfield AI」の使い方。基礎から応用まで完全解説</a><span class="tag">ハム先生のAI教室</span><span class="tag">25分・5.2万回</span><span>Higgsfield そのものの使い方を基礎から。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="video">
+<h1 class="ph"><span class="n">3</span>動画を作る</h1>
+<p class="lead">コツは<b>先に Claude と「台本」を作ってから、動画を作る</b>こと。台本づくりはタダ同然、動画づくりはクレジットを使うので、順番を守るとムダが出ません。</p>
+
+<h3>手順</h3>
+<div class="prompt">[お店・商品・活動] を紹介する15秒の縦型動画（Instagram リール / YouTube ショート用）を作りたい。まず台本を3案作って：最初の2秒で目を引く一言、見せる場面を3つ、最後のひとこと。動画はまだ作らないで。</div>
+<div class="prompt">さっきの案 [番号] で、Higgsfield を使って動画を作って。縦長、15秒以内。作る前に、使うクレジット数と出来上がりのイメージを教えて、私の OK を待って。</div>
+<div class="prompt">この動画に、落ち着いた声の日本語ナレーションをつけて。原稿は台本のとおり。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+<div class="prompt">同じ動画の英語版を作りたい。ナレーションと文字を英語にして。内容は変えないで。作る前に使うクレジット数を教えて、私の OK を待って。</div>
+
+<h3>守ること</h3>
+<ul class="plain">
+  <li>実在の人物そっくりの動画を、本人の許可なく作らない。</li>
+  <li>YouTube は、本物に見える AI 動画や、実在の人・出来事を作り変えた動画について、投稿時に YouTube Studio の「改変または合成されたコンテンツ」の項目で開示するよう求めています（<a href="https://support.google.com/youtube/answer/14328491?hl=ja">YouTube ヘルプ</a>）。ほかのサービスもそれぞれのルールを確認。</li>
+  <li>BGM に市販の曲を勝手に使わない（著作権）。</li>
+  <li>クレジットは使いすぎに注意。最初は短く・低い画質で試すのが安全です。</li>
+</ul>
+
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=E0ONC1xHk5w">AI動画入門！はじめてのHiggsfieldの使い方</a><span class="tag">あずきちゃんねる</span><span class="tag">13分</span><span>はじめての人向け。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=akdIBxhmXpQ">【完全攻略】HiggsFieldの機能を徹底解説！初心者向け使い方ガイド</a><span class="tag">始め方_How To チャンネル</span><span class="tag">22分・2.5万回</span><span>機能をひととおり。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=3CjCfVbD1oA">Claude Codeを使った次世代AI活用法！【最強MCP Higgsfield】</a><span class="tag">パソコン博士TAIKI</span><span>Claude と Higgsfield をつないで使う様子。</span></li>
+  <li><a href="https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp">What is Higgsfield MCP?（クレジットの仕組み）</a><span class="tag">公式・英語</span><span>Claude 経由だと毎回クレジットを使う理由と、利用者の責任について。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="site">
+<h1 class="ph"><span class="n">4</span>カッコいいサイトを作る</h1>
+<p class="lead">ホームページ作りでつまずくのは、技術より「<b>何を書くか</b>」。①言葉 → ②見た目 → ③画像 → ④公開、の順で Claude と進めます。コードは書きません。</p>
+
+<h3>① 言葉を作る（20分）</h3>
+<div class="prompt">ホームページを作りたいので、私にインタビューして。[どんな仕事・活動か] をしています。お客さんは誰か、選ばれる理由、サービスの流れ、料金、問い合わせ方法を、一つずつ質問して。そのあと「トップ / サービス / 料金 / 私について / よくある質問 / お問い合わせ」の文章を、短く読みやすく書いて。</div>
+
+<h3>② 見た目を作る（Claude Design）</h3>
+<p class="note">Claude には、会話で頼むだけでデザインを作る機能（Claude Design）があり、<b>無料プランでも使えます</b>。普段の会話で「デザインを作って」と頼むと、画面の横に完成イメージが出て、クリックして動きも試せます。（以前の別サイト版 claude.ai/design は2026年12月14日で終了予定）</p>
+<div class="prompt">さっきの文章で、ホームページのデザインを3案作って。それぞれ別の画面に。1つはシンプルで上品、1つは写真を大きく使う、1つは明るくポップに。スマホで見やすく、ありきたりな「AIっぽい」見た目は避けて。</div>
+<div class="prompt">2案目がいい。色を [好きな色] 中心にして、ボタンを押すと各ページに移動できるようにして。</div>
+<ul>
+  <li><a href="https://academy.claude.com/tutorials/using-claude-design-for-prototypes-and-ux">Claude Design の使い方（公式）</a><span class="tag">公式・英語</span><span>デザインの始め方、直し方、書き出し方。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=eBgY-ENvdfY">【完全解説】Claude Designの使い方5選｜これ1本で今日からプロ級の資料とサイトが作れる</a><span class="tag">あやか</span><span class="tag">28分・5.4万回</span><span>サイトも資料もこれ1本で。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=8sRWeRpgVE4">Claude Designテクニック完全解説。AIっぽくならない、自分らしい見た目に仕上げるコツ</a><span class="tag">Leo Tohyama</span><span class="tag">30分・2.7万回</span><span>「カッコいい」に仕上げるコツ。</span></li>
+</ul>
+
+<h3>③ 画像を入れる</h3>
+<p class="note">「2 写真・画像」タブの方法で、Canva や Higgsfield の画像を作って入れます。</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=UsxK5h3v-Xc">Claude × Higgsfield｜30万円級のWebサイトをAIで作る方法</a><span class="tag">あやか</span><span class="tag">23分</span><span>デザインと画像生成を組み合わせる実例。</span></li>
+</ul>
+
+<h3>④ 公開する</h3>
+<ul>
+  <li data-key="wix"><a href="https://claude.com/connectors/wix">Wix とつなぐ</a><span class="tag">いちばん簡単</span><span>Wix（ホームページ作成サービス）の公式コネクタ。つなぐと Claude が Wix のサイト作りを手伝ってくれます。 <a class="signup" data-aff="wix" href="https://www.wix.com/">Wix に登録する</a></span></li>
+  <li><a href="https://sogyotecho.jp/claude-hp-try/">【やってみた】Claudeでホームページ作成！外注せずサーバー代0円で公開</a><span class="tag">体験記事</span><span>Claude で作ったページを無料のサービスで公開した実例。</span></li>
+</ul>
+<div class="prompt">[Wix / ほかのサービス名] でホームページを作っていて、ここでつまずいています [画面のスクリーンショットを添付]。次にどこを押せばいいか、一つずつ教えて。私が終わるまで次に進まないで。</div>
+<div class="warn"><b>公開する前に：</b>物やサービスを売るなら「特定商取引法に基づく表記」、問い合わせフォームで名前やメールを集めるなら「プライバシーポリシー」が必要です。中古品の売買を仕事として行う（古物商の許可を持っている）なら、古物営業法の表示や届出も。Claude に「私のサイトに必要な表記の下書きを作って」と頼み、最後は専門家や公的機関の案内で確認しましょう。</div>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="work">
+<h1 class="ph"><span class="n">5</span>仕事をまかせる</h1>
+<p class="lead">メール・予定・ファイル・会計ソフトを Claude につなぐと、「読む・まとめる・下書きする」をまかせられます。<b>送る・払うは必ず自分で確認</b>してから。</p>
+<p class="note">つなぐ場所：Claude の「カスタマイズ → コネクタ」。一覧は <a href="https://claude.com/connectors">claude.com/connectors</a>。使うものだけつなげばOK。</p>
+<h3>おすすめのコネクタ</h3>
+<ul>
+  <li data-key="email"><a href="https://claude.com/connectors/gmail">Gmail</a> または <a href="https://claude.com/connectors/microsoft-365">Microsoft 365（Outlook）</a><span class="tag">メール</span><span>届いたメールのまとめ、返信の下書き。</span></li>
+  <li><a href="https://claude.com/connectors/google-calendar">Google カレンダー</a><span class="tag">予定</span><span>予定の確認、空き時間探し、締め切りの登録。</span></li>
+  <li><a href="https://claude.com/connectors/google-drive">Google ドライブ</a><span class="tag">ファイル</span><span>資料・表・写真を探したり、まとめたり。</span></li>
+  <li data-key="freee"><a href="https://claude.com/connectors/freee">freee</a> / <a href="https://developers.biz.moneyforward.com/mcp/">マネーフォワード クラウド会計</a><span class="tag">会計</span><span>どちらも公式に Claude とつながります。売上や未入金の確認など。記録を作る・変える操作は「毎回確認」に。 <a class="signup" data-aff="freee" href="https://www.freee.co.jp/">freee を見る</a></span></li>
+</ul>
+<h3>プラグイン（仕事のやり方セット）</h3>
+<ul>
+  <li><a href="https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin">Claude for Small Business プラグイン</a><span class="tag">公式・英語</span><span>個人事業・小さなお店向け。朝のまとめ、請求の催促、メール整理、見積もりなどの「やり方」が最初から入っています。</span></li>
+  <li><a href="https://claude.com/plugins">プラグイン一覧</a><span>ほかにも営業・お客さま対応・タスク管理などのプラグインがあります。</span></li>
+</ul>
+<h3>そのまま使える頼み方</h3>
+<div class="prompt">今日の朝のまとめを作って：返事が必要なメール、今日の予定、締め切りが近いもの。大事な順に、1画面で。</div>
+<div class="prompt">返事が必要なメールに、返信の下書きを作って。私らしい丁寧な文で。送信はしないで、下書きを見せて。</div>
+<div class="prompt">入金がまだの請求書を一覧にして、それぞれにやわらかい催促メールの下書きを作って。送らないで、先に見せて。</div>
+<h3>動画で見る</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=pCM6m4OaJwM">【初心者】仕事が秒で終わるClaude Coworkの基礎と神活用術</a><span class="tag">さきのAIでええやん。</span><span class="tag">22分・8.3万回</span><span>Cowork で仕事をまかせる実例。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=4RkObjgOpYI">非エンジニアでも使える「Cowork」の実践的な使い方</a><span class="tag">にゃんたのAIチャンネル</span><span class="tag">32分・16.6万回</span><span>ChatGPT や Claude Code との違いもわかる。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="agent">
+<h1 class="ph"><span class="n">6</span>自分専用エージェントを作る</h1>
+<p class="lead">ここまでの道具を組み合わせて、Claude を「<b>あなたのことをわかっているアシスタント</b>」に育てます。プログラミングは不要。4つのステップを、会話で進めるだけです。</p>
+<h3>ステップ1：自分のことを教える（10分・1回だけ）</h3>
+<div class="prompt">あなたを私専用のアシスタントにしたい。私の仕事・よくやる作業・好きな文章の雰囲気・苦手なことを、一つずつ質問して。終わったら、今後ずっと覚えておくべきことを短くまとめて、覚えておいて。</div>
+<h3 id="claude-md">Claude Code・Cowork を使う人へ：「自分の説明書」ファイル（CLAUDE.md）</h3>
+<p class="note">Claude Code や Cowork は、新しい作業を始めるたびに前の会話を覚えていません。そこで、<b>「私はこういう人で、こうしてほしい」を書いたファイル</b>を置いておくと、毎回の作業の最初に自動で読んでくれます。このファイルを <b>CLAUDE.md</b>（クロード・エムディー）と呼びます。</p>
+<ul class="plain">
+  <li><b>全部の作業に効かせたい</b> → ホームフォルダの <code>.claude</code> フォルダに置く <code>~/.claude/CLAUDE.md</code>。あなたがどんな人か、好み、いつも守ってほしいことを書きます。<b>まずはこれを作りましょう。</b>パソコン版の Cowork でも読み込まれます（一部の機能に制限あり）。</li>
+  <li><b>あるフォルダの作業だけ</b> → そのフォルダの中に置く <code>CLAUDE.md</code>。そのフォルダで <code>/init</code> と打つと、Claude が中身を調べてひな形を作ってくれます。</li>
+</ul>
+
+<p class="note"><b>いちばん簡単な作り方：</b>Claude Code（またはパソコン版の Cowork）に、次の文を貼るだけ。質問に答えると、Claude がファイルを作ってくれます。</p>
+<div class="prompt"><b class="pt">全部の作業に効く「自分の説明書」を作ってもらう</b><span class="pbody">私専用の説明書ファイル（~/.claude/CLAUDE.md）を作りたい。次のことを一つずつ質問して：
+・私はどんな人か（仕事・立場・得意と苦手、パソコンにどのくらい慣れているか）
+・Claude に手伝ってほしいこと
+・話し方の好み（日本語で、専門用語は説明つきで、など）
+・いつも守ってほしいルール（送信・支払い・削除の前は必ず確認、など）
+答え終わったら、200行以内で、短く具体的な箇条書きにまとめて。保存する前に中身を見せて、私が OK したら ~/.claude/CLAUDE.md に保存して。もうファイルがある場合は上書きせず、足す内容を提案して。パスワードや個人番号などは書かないで。</span></div>
+
+<div class="prompt"><b class="pt">ひな形（自分で書く場合はこれを書きかえる）</b><span class="pbody"># 私について
+- [名前は書かなくてOK]。[仕事・立場] をしている
+- パソコンは [苦手 / ふつう]。専門用語は使わず、使うときは一言で説明してほしい
+
+# 手伝ってほしいこと
+- [例：お客さんへのメール、ホームページの更新、写真や動画づくり]
+
+# 話し方
+- 日本語で、短く、結論から
+- 選択肢があるときは、おすすめを1つ選んで理由を添える
+
+# いつも守ってほしいこと
+- 送信・支払い・削除・公開の前は、必ず内容を見せて私の OK を待つ
+- お金がかかる操作は、先に金額やクレジット数を教える
+- わからないことは推測せず、質問する</span></div>
+
+<ul class="plain">
+  <li><b>確かめ方</b>：Claude Code で <code>/memory</code> と打つと、説明書ファイルの一覧が出て、開いて直せます。<code>/context all</code> と打って「Memory files」に自分のファイルが出ていれば、読み込まれています。</li>
+  <li><b>育て方</b>：同じ注意を2回したら、「今の注意を CLAUDE.md に追加して」と頼みます。（「覚えて」とだけ言うと、Claude が自分用のメモ＝自動メモリに書きます）</li>
+  <li><b>短く具体的に</b>：長すぎると守られにくくなります。公式のおすすめは1ファイル200行以内。「ちゃんとやって」より「送る前に見せて」のように具体的に。</li>
+  <li><b>お願いであって、鍵ではありません</b>：CLAUDE.md は「お願い」なので、絶対にさせたくない操作は、「安全に使う」タブの権限設定（Always ask / Blocked）で止めましょう。</li>
+</ul>
+<ul>
+  <li><a href="https://code.claude.com/docs/ja/memory">Claude がプロジェクトを記憶する方法（CLAUDE.md の公式説明）</a><span class="tag">公式・日本語</span><span>置き場所ごとの違い、/init、/memory、自動メモリの詳しい説明。</span></li>
+</ul>
+
+<h3 id="compact">Claude Code で会話が長くなったら：/compact と /clear</h3>
+<p class="note">Claude が一度に覚えておける量（コンテキスト）には上限があります。会話が長くなったら、次の2つのコマンドで整理します。</p>
+<ul class="plain">
+  <li><b><code>/compact</code>（要約して続ける）</b>：ここまでの会話を要約に置きかえて、覚えておける量を空けます。同じ作業を続けたいときに。<code>/compact テスト結果と変更点を残して</code> のように、<b>何を残すか</b>も指示できます。</li>
+  <li><b><code>/clear</code>（新しく始める）</b>：会話を全部消して、まっさらにします。別の作業に移るときはこちらのほうが、答えの質もよく、費用もほとんどかかりません。</li>
+  <li><b>自動でも要約されます</b>：上限に近づくと自動で <code>/compact</code> と同じことが起きるので、長い作業でも途中で止まりません（<code>/autocompact</code> でタイミングを調整できます）。</li>
+  <li><b>要約で残るもの・消えるもの</b>：CLAUDE.md、最近さわったファイル（最大5つ）、使ったスキルの説明は読み直されます。会話の細かいやり取りは要約に溶けるので、<b>大事な約束は会話で言うだけでなく CLAUDE.md や権限設定に</b>書いておきましょう。</li>
+  <li><b>要約の方針を決めておく</b>：CLAUDE.md に「# Compact instructions」という見出しを作り、「要約するときはテスト結果とコードの変更点を優先して残して」のように書いておくと、毎回その方針で要約されます。</li>
+</ul>
+<ul>
+  <li><a href="https://code.claude.com/docs/ja/context-window">コンテキストウィンドウと、要約で残るもの（公式）</a><span class="tag">公式・日本語</span><span>何が読み直され、何が要約されるかの詳しい説明。</span></li>
+</ul>
+
+<h3>ステップ2：仕事のやり方をセットする</h3>
+<div class="prompt">「small-business」プラグインを、私の仕事向けにカスタマイズして。私は [仕事の内容] をしています。わからないことは一つずつ質問して。使っていない道具は外して。</div>
+<p class="note">結果が表示されたら「Save plugin（保存）」を押します。</p>
+<h3>ステップ3：いつもの作業を「スキル」にする</h3>
+<div class="prompt">毎週こんな作業をしています：[手順を、新人さんに説明するように書く]。これを名前で呼び出せる「スキル」にして。送信・支払い・削除をする前には、必ず私に確認して。</div>
+<h3>ステップ4：自動で動かす（予約実行）</h3>
+<div class="prompt">毎週月曜の朝7時に、先週のまとめと今週やることを1ページにまとめて、Claude の中で見られるようにして。読むだけで、送信や変更はしないで。設定する前に内容を見せて。</div>
+<p class="note">設定後はサイドバーの「Scheduled（予約）」で、1回目がちゃんと動いたか確認を。</p>
+<ul>
+  <li><a href="https://support.claude.com/en/articles/13854387">予約実行（スケジュール）の公式ヘルプ</a><span class="tag">英語</span><span>パソコンを閉じていても動く仕組み。</span></li>
+  <li><a href="https://academy.claude.com/tutorials/use-claude-duet">Claude Duet（話しかけるとスマホに来るエージェント）</a><span class="tag">お試し版</span><span>毎朝の報告や、気づいたことを向こうから知らせてくれる別アプリ。国ごとに順番に公開中で、日本ではまだ使えない場合があります。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=zh4OQqQOJzw">今日からはじめる Claude デスクトップ完全解説。AIを「自分専用」に育てる方法</a><span class="tag">Leo Tohyama</span><span class="tag">32分・8.5万回</span><span>自分専用に育てる設定のコツ。</span></li>
+</ul>
+<h3>もっと本格的に作りたくなったら</h3>
+<ul>
+  <li><a href="https://hirokimi-ai.github.io/claude-code-learning/">Claude Code 学習リンク集</a><span class="tag">姉妹サイト</span><span>Claude Code・API・Agent SDK で、プログラムとしてエージェントを作る人向けのリンク集。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="prompts">
+<h1 class="ph"><span class="n">7</span>プロンプト集</h1>
+<p class="lead">「プロンプト」＝ AI への頼み方の文のこと。そのまま使える頼み方を目的別に集めました。<b>コピー</b>して Claude の入力欄に貼り、<b>[　]</b> の部分を自分の内容に書きかえてから送ります（例：<code>[人数]</code> → <code>4</code>）。</p>
+<p class="note">★マークのものは、<a href="https://prompts.chat/">prompts.chat</a> で公開されているプロンプトを、日本語に訳して Claude 向けにわかりやすく直したものです（元のプロンプト本文は <a href="https://github.com/f/prompts.chat/blob/main/LICENSE-CC0">CC0 1.0</a> で、自由に使ってよいとされています）。それ以外はこのサイトのオリジナルです。</p>
+
+<h3>まずはこれ：上手な頼み方の「型」</h3>
+<ul class="plain">
+  <li><b>目的</b>：何のために使うのか（例：お客さんに送る、自分用のメモ）</li>
+  <li><b>相手と雰囲気</b>：誰が読むのか、どんな調子で書くのか（ていねい、親しみやすく、など）</li>
+  <li><b>材料</b>：必要な情報を渡す（文章・数字・写真など）。ただし<b>お客さんの名前や連絡先は仮のものに置きかえ、社外秘やパスワードは貼らない</b></li>
+  <li><b>形</b>：どんな形で欲しいか（箇条書き、表、300字くらい、3案、など）</li>
+  <li><b>わからないことは質問させる</b>：「足りない情報があれば先に質問して」と一言そえる</li>
+</ul>
+<div class="prompt"><b class="pt">万能の型（迷ったらこれ）</b><span class="pbody">[やりたいこと] をしたい。
+目的：[何のために使うか]
+読む人：[誰が読むか]、雰囲気：[ていねい / 親しみやすく など]
+材料：[必要な情報をここに貼る（個人情報は仮のものに）]
+形：[箇条書き / 表 / 300字くらい / 3案 など]
+足りない情報があれば、作る前に一つずつ質問して。</span></div>
+<ul>
+  <li><a href="https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/claude-prompting-best-practices">プロンプティングのベストプラクティス（Anthropic 公式・日本語）</a><span class="tag">公式</span><span>「型」の元になっている考え方。上級者向けですが、はっきり・具体的に・例を見せる、というコツが詳しく書かれています。</span></li>
+</ul>
+
+<h3>文章・メール</h3>
+<p class="note">貼る文章に、他人の名前・連絡先・社外秘の情報が入っていないか、先に確認しましょう。必要なら「〇〇さん」「A社」などに置きかえて。</p>
+<div class="prompt"><b class="pt">★ 誤字・言い回しのチェック</b><span class="pbody">文章の校正をお願いします。誤字脱字、文法、句読点のまちがいを見つけて、直した文と、どこをなぜ直したかを一覧で見せて。意味は変えないで。
+[文章を貼る]</span></div>
+<div class="prompt"><b class="pt">★ 用件からメールを作る</b><span class="pbody">次の用件でメールを書いて。相手：[誰に]、目的：[お願い / お礼 / お詫び など]、雰囲気：[かしこまって / やわらかく]。件名もつけて。長すぎないように。
+用件：[伝えたいことを箇条書きで]</span></div>
+<div class="prompt"><b class="pt">★ 日本語を自然な英語に</b><span class="pbody">次の日本語を、自然で読みやすい英語にして。かんたんすぎる表現は、ていねいで伝わりやすい言い方に直して。英文のあとに、日本語でポイントを短く説明して。
+[日本語の文]</span></div>
+<div class="prompt"><b class="pt">★ 会議メモから議事録</b><span class="pbody">次の会議メモを、①1〜2段落の要約、②決まったこと、③やること（担当者と期限がわかれば書く）にまとめて。メモに書いていないことは付け足さないで。
+[メモを貼る]</span></div>
+
+<h3>調べもの・学び</h3>
+<div class="prompt"><b class="pt">★ むずかしい話をたとえ話で</b><span class="pbody">[知りたいこと] について、まったくの初心者にもわかるように教えて。最初に私がどのくらい知っているかを1〜2問だけ質問して。そのあと、身近なものにたとえて3つの例で説明して。</span></div>
+<div class="prompt"><b class="pt">★ 本の要点をつかむ</b><span class="pbody">[本のタイトル・著者] について、下に貼る目次やメモ（抜き書き）だけをもとに、①ひとことで言うと、②大事なポイント3つ、③自分の生活や仕事でどう活かせるか、の順でまとめて。貼った内容に書いていないことは想像で足さないで、「ここは本文で確認が必要」と書いて。
+[目次・メモ・抜き書きを貼る]</span></div>
+<div class="prompt"><b class="pt">★ 英会話の練習相手</b><span class="pbody">英会話の練習相手になって。あなたは英語で話しかけて、私の返事のまちがいを、やさしく1つずつ直して。1回の返事は短く（100語以内）。最後に必ず次の質問をして、会話を続けて。話題は [旅行 / 仕事 / 趣味] から始めて。</span></div>
+<div class="prompt"><b class="pt">★ 面接の練習</b><span class="pbody">[職種・会社の種類] の面接官になって、私の面接練習をして。質問は1つずつして、私の答えを待ってから次に進んで。全部で5問。最後に、よかった点と直すとよい点を教えて。</span></div>
+
+<h3>くらし</h3>
+<div class="prompt"><b class="pt">★ 旅行プラン</b><span class="pbody">[行き先] に [日付] から [日数] で行きます。同行者：[一人 / 家族 / 子ども連れ など]、好み：[食べ歩き / 景色 / のんびり など]、予算：[金額]。1日ごとのおすすめプランを作って。移動が多すぎないように。最後に「予約や出発の前に、施設や交通機関の公式サイトで確認すべきこと」を一覧にして。</span></div>
+<p class="note">AI の旅行情報は、営業時間・料金・休業日・電車の時刻がまちがっていることがあります。<b>全部の予定を</b>、出発前に公式サイトで確認しましょう。</p>
+<div class="prompt"><b class="pt">★ 平日5日分の献立</b><span class="pbody">忙しい [人数] 人家族の、平日5日分の夕ごはんの献立を考えて。条件：1回30分以内、[苦手な食材] は使わない、なるべく安く。最後に、まとめ買い用の買い物リストもつけて。</span></div>
+<p class="note"><b>食物アレルギーがある場合：</b>AI は市販の調味料や加工品に入っている原材料や、調理中の混入までは確認できません。実際に使う商品の原材料表示を、必ず自分で確認してください（<a href="https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/index.html">消費者庁：食物アレルギー表示</a>）。</p>
+<div class="prompt"><b class="pt">★ 予算内で買い物の候補</b><span class="pbody">[買いたいもの] を探しています。予算は [金額] まで、使い道は [用途]、重視するのは [軽さ / 丈夫さ / デザイン など]。選ぶときのポイントと、チェックすべき項目を教えて。値段や在庫は変わるので、最後は自分で確かめます。</span></div>
+<div class="prompt"><b class="pt">★ 子どもに読むお話</b><span class="pbody">[年齢] 歳の子に読み聞かせる、5分くらいのお話を作って。主人公は [動物・キャラクター]、テーマは [友だち / がんばること / 片づけ など]。こわすぎないように、最後はやさしい終わり方で。</span></div>
+
+<h3>仕事・発信</h3>
+<div class="prompt"><b class="pt">★ 宣伝プランを考える</b><span class="pbody">[商品・サービス] を宣伝したい。お客さんになりそうな人、伝えたい一言（キャッチコピー）を3案、使うとよい場所（SNS・チラシ・口コミなど）、最初の1か月にやることを、お金をあまりかけない前提で考えて。</span></div>
+<div class="prompt"><b class="pt">★ 自分にできる商品のアイデア</b><span class="pbody">私の得意なことは [得意なこと・経験] です。これを活かして、初心者でも始めやすい商品やサービスのアイデアを10個出して。それぞれ、どんな困りごとを解決するかを一言で。</span></div>
+<div class="prompt"><b class="pt">★ 目標までの計画</b><span class="pbody">[目標] を [期限] までに達成したい。今の状況は [今の状況]、使える時間は [1日〇分 など]。無理のない週ごとの計画を作って。続かなくなったときの立て直し方も教えて。</span></div>
+<div class="prompt"><b class="pt">SNS 投稿を1週間分</b><span class="pbody">[お店・活動] の Instagram 投稿を1週間分（7本）考えて。それぞれ、写真のアイデア、本文（150字くらい）、ハッシュタグ5つ。宣伝っぽくなりすぎないように、役立つ情報やお店の裏話もまぜて。</span></div>
+
+<h3>写真・動画・サイト</h3>
+<div class="prompt"><b class="pt">★ 商品写真の広告イメージ（Higgsfield・クレジットを使う）</b><span class="pbody">[商品] の広告用の写真を作りたい。まず、プロのカメラマンが撮ったような高級感のある写真のイメージを、色・光・背景・構図に分けて言葉にして（ここではまだ画像は作らないで）。
+私が OK したら、Higgsfield のアップロード画面を開いて。実物の写真を入れるので、それをもとに2案作って。作る前に使うクレジット数を教えて、私の OK を待って。商品そのものの形や色は変えないで。</span></div>
+<p class="note">Higgsfield を使う頼み方は、先に「2 写真・画像」タブの手順でつなぎ、生成の操作を「Always ask（毎回確認）」にしておきます。できた画像は、広告に使う前に実物の写真と見比べましょう。</p>
+<div class="prompt"><b class="pt">★ 動画の企画と台本</b><span class="pbody">[テーマ] の動画を作りたい。見る人は [誰]、長さは [15秒 / 1分 など]、載せる場所は [Instagram / YouTube など]。まず企画を3案出して、私がどれにするか答えるまで待って。私が選んだ案の台本（場面ごとに、映すもの・セリフ・文字）を作って。動画はまだ作らないで。</span></div>
+<div class="prompt"><b class="pt">★ ホームページの相談相手</b><span class="pbody">ホームページの作り方を相談したい。私の目的は [集客 / 予約 / 紹介 など] です。必要なページ、見やすいデザインのポイント、スマホで見やすくするコツ、やりがちな失敗を教えて。最後に、私が次にやることを3つにしぼって。</span></div>
+
+<h3>もっと探すなら</h3>
+<ul>
+  <li><a href="https://prompts.chat/">prompts.chat</a><span class="tag">英語</span><span>世界中の人が投稿した数千のプロンプト集（プロンプト本文は CC0 1.0）。英語ですが、Claude に「日本語に訳して、私向けに直して」と頼めば使えます。</span></li>
+  <li><a href="https://academy.claude.com/use-cases">Claude Academy — Use cases</a><span class="tag">公式・英語</span><span>Anthropic 公式の活用例集。仕事の場面ごとの頼み方が載っています。</span></li>
+  <li><a href="https://ai-kenkyujo.com/software/generative-ai/claude-prompt/">Claudeのプロンプト例9選！業務ですぐ使える書き方のコツ</a><span class="tag">日本語</span><span>あいまいな頼み方と、よい頼み方の比較がわかりやすい記事。</span></li>
+  <li><a href="https://aismiley.co.jp/ai_news/claude-prompt/">Claudeの出力を劇的に高めるプロンプトの作成方法</a><span class="tag">日本語</span><span>ビジネス向けのテンプレート集つき。</span></li>
+</ul>
+<p class="tip"><b>いちばんのコツ：</b>うまくいかなかったら、Claude に「この頼み方をもっとよくして」と聞いてみましょう。頼み方そのものを一緒に直してくれます。</p>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="safe">
+<h1 class="ph"><span class="n">8</span>安全に使う</h1>
+<p class="lead">7つの約束。最初の2分の設定と、毎回のひと確認で、ほとんどの失敗は防げます。</p>
+<ol class="rules">
+  <li><b>「毎回確認」にする。</b>権限設定は Manual、送信・支払い・削除・変更は Always ask。確認画面は読んでから OK を。</li>
+  <li><b>結果を1か所チェック。</b>宛先・金額・日付・名前など、大事なところは自分の記録と見比べる。「その数字はどこから？」と聞けば教えてくれます。</li>
+  <li><b>お金がかかる操作は先に見積もり。</b>画像・動画づくりは「先にクレジット数を教えて」を必ず付ける。</li>
+  <li><b>他人の権利を守る。</b>他人の顔・有名人・キャラクター・ブランドロゴ・市販の音楽は使わない。</li>
+  <li><b>本物を偽らない。</b>売り物の写真や実在の人の動画を、AI で実際と違う見た目にしない。</li>
+  <li><b>個人情報は最小限。</b>使うサービスだけつなぐ。マイナンバー・パスワード・カード番号はチャットに貼らない。</li>
+  <li><b>公式の URL だけ使う。</b>コネクタの URL は公式ページのものを自分で入力。送られてきたリンクは使わない。</li>
+</ol>
+<ul>
+  <li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">権限モード（Auto / Manual）の説明</a><span class="tag">公式・英語</span><span>「毎回確認」の設定場所。</span></li>
+  <li><a href="https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations">大事な情報を入れても大丈夫？（公式）</a><span class="tag">公式・英語</span><span>会話のデータがどう扱われるか。</span></li>
+  <li><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">Claude in Chrome を安全に使う</a><span class="tag">公式・英語</span><span>Claude にウェブサイトを操作させる場合の注意。</span></li>
+</ul>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" data-panel="more">
+<h1 class="ph"><span class="n">9</span>もっと学ぶ</h1>
+<p class="lead">慣れてきたら、ここから広げていきましょう。</p>
+<h3>無料の公式コース（Claude Academy・英語）</h3>
+<ul>
+  <li><a href="https://academy.claude.com/courses/claude-101">Claude 101</a><span>基本の使い方。</span></li>
+  <li><a href="https://academy.claude.com/courses/introduction-to-claude-cowork">Introduction to Claude Cowork</a><span>作業をまかせる Cowork と予約実行。</span></li>
+  <li><a href="https://academy.claude.com/courses/ai-fluency-for-small-businesses">AI Fluency for small businesses</a><span>小さな事業での AI の使い方と、結果の確かめ方。</span></li>
+  <li><a href="https://academy.claude.com/tutorials/getting-started-with-claude-for-marketing">Getting started with Claude for marketing</a><span>集客・発信に使う方法。</span></li>
+</ul>
+<h3>日本語の動画（もう一歩）</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=07JbFCoZgn4">【20分で完全解説】今日からはじめる Claude Design</a><span class="tag">Leo Tohyama</span><span class="tag">21分・6.9万回</span><span>自分専用のデザインのルールを作る方法。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=LPmQHWOG_dw">パソコン作業を勝手にやってくれるAI「Cowork」が便利すぎた｜活用法 TOP10</a><span class="tag">本気AI</span><span class="tag">51分・20万回</span><span>活用アイデア集。</span></li>
+  <li><a href="https://www.youtube.com/watch?v=X32pPFe5EIU">【Claude Code超入門】Claude Codeで実際にWebサイトを作成する様子</a><span class="tag">いまにゅのAIプログラミング塾</span><span class="tag">47分・21万回</span><span>次のステップ：Claude Code でサイトを作る。</span></li>
+</ul>
+<h3>姉妹サイト</h3>
+<ul>
+  <li><a href="https://hirokimi-ai.github.io/claude-code-learning/">Claude Code 学習リンク集</a><span>もっと本格的に学びたい人向け。</span></li>
+</ul>
+<div class="cta if-consult" hidden><b>自分でやるのが不安な方へ</b><br>設定のお手伝い・個別レッスンを受け付けています。<a class="cta-btn" data-link="consult" href="#">相談してみる</a></div>
+<div class="cta if-product" hidden><b>頼み方をもっと知りたい方へ</b><br>「プロンプト集」タブに載せきれなかった頼み方を、目的別にまとめました。<a class="cta-btn" data-link="product" href="#">プロンプト集を見る</a></div>
+<nav class="pager"></nav>
+</section>
+
+<section class="panel" id="about" data-panel="about" data-extra="1">
+<h1 class="ph">このサイトについて</h1>
+<h3>運営</h3>
+<p class="op-line">運営：<span class="op-name">個人</span><span class="op-contact"></span></p>
+<p>このサイトは個人が運営する非公式のガイドです。Anthropic 社（Claude の開発元）、Higgsfield、Canva、Wix ほか、掲載しているサービスの公式サイトではなく、各社とは関係ありません。各サービス名は各社の商標です。</p>
+<div class="if-free">
+<h3>広告・有料サービスについて</h3>
+<p>当サイトは<b>無料</b>で公開しています。広告やアフィリエイト（紹介報酬）は使っておらず、有料の商品・サービスもありません。掲載しているサービスや動画は、運営者が役に立つと考えて選んだもので、各社・各投稿者から報酬は受け取っていません。</p>
+</div>
+<div class="if-monetized" hidden>
+<h3>広告について</h3>
+<p>当サイトでは、一部のリンクにアフィリエイトプログラム（紹介報酬）を利用しています。該当するリンクには「<b>PR</b>」と表示しています。報酬の有無によって紹介する内容や評価を変えることはありません。</p>
+<h3>有料サービス・商品について</h3>
+<p>有料の相談・商品を提供する場合は、その申込みページに、特定商取引法に基づく表記（販売者、価格、支払方法、提供時期、キャンセル条件など）を掲載します。</p>
+</div>
+<h3>紹介している動画・記事について</h3>
+<p>YouTube 動画や記事は、それぞれの投稿者・運営者の公式ページへのリンクとして紹介しています（当サイトに複製・転載はしていません）。掲載に問題がある場合は、運営者までご連絡ください。</p>
+<h3>免責事項</h3>
+<p>掲載内容は作成時点（2026年12月）の情報です。サービスの機能・料金・提供地域は変わることがあります。最新の情報は各公式サイトでご確認ください。当サイトの情報を利用して生じた損害について、運営者は責任を負いかねます。法律・税金などの判断は専門家にご相談ください。</p>
+<h3>プライバシーポリシー</h3>
+<p>当サイト自体は、閲覧者の個人情報を収集していません。お問い合わせやお申し込みで個人情報をお預かりする場合は、その入力ページで利用目的をお知らせします。「見た」チェックの記録は、お使いの端末のブラウザ内（localStorage）にのみ保存され、外部には送信されません。アクセス解析や広告配信を導入する場合は、このページで事前にお知らせします。</p>
+<p class="note">リンク先の外部サイト（YouTube など）では、それぞれのサイトのプライバシーポリシーが適用されます。</p>
+<nav class="pager"></nav>
+</section>
